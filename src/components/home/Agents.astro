@@ -1,5 +1,5 @@
 ---
-import { farmDesktop, farmPhone, inboxDesktop, inboxPhone, memoryDesktop, memoryPhone, radarDesktop, radarPhone } from '../../lib/draw';
+import { chatDesktop, chatPhone, farmDesktop, farmPhone, inboxDesktop, inboxPhone, memoryDesktop, memoryPhone, radarDesktop, radarPhone } from '../../lib/draw';
 const attempts = [['Read a chat in its folder', 'Allowed'], ['Read a file outside it', 'Denied, logged'], ['Run a shell command', 'Denied, logged'], ['Post to a group', 'Denied, logged']];
 ---
 <div class="row r2">
@@ -19,6 +19,15 @@ const attempts = [['Read a chat in its folder', 'Allowed'], ['Read a file outsid
     <p class="go"><a href="https://github.com/tp9imka/farmout">Open source, on GitHub<span class="sr">: farmout</span></a></p>
   </section>
 </div>
+<section class="s chat" data-scene="5200">
+  <Fragment set:html={chatDesktop() + chatPhone()} />
+  <h2>I designed an AI assistant for encrypted chats.</h2>
+  <p class="how">It's in production. Everyone in a chat can see it's there. It talks only to its owner, never to the group.</p>
+  <button type="button" class="sw js-only" role="switch" aria-checked="false"><i></i>AI in this chat</button>
+  <p class="off-note">With AI off, the next message never reaches it.</p>
+  <p class="sm">A drawing, not the real app.</p>
+  <p class="sr" id="chat-live" role="status" aria-live="polite"></p>
+</section>
 <section class="s mem" data-scene="3600">
   <Fragment set:html={memoryDesktop() + memoryPhone()} />
   <h2>At work, our app kept every chat you opened in memory. I&nbsp;fixed&nbsp;it.</h2>

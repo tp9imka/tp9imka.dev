@@ -110,6 +110,23 @@ export function farmPhone() {
     + '<path class="ok" d="M268 248h102v36h-102z"/><text class="okt" x="319" y="272">Reviewed</text>');
 }
 
+/* ---------- the chat: three people on the line, the assistant on a side track that can be switched off ---------- */
+/** Members are drawn from the sender (right) to the left, the way the message travels. */
+function chat(main: string, run: number, side: number, px: number, people: number[], ai: number, bub: [number, number], x: [number, number, number, number], bend: number) {
+  const [w, h] = bub, track = `M${x[0]} ${run}C${x[0] - bend} ${run} ${x[1] + bend} ${side} ${x[1]} ${side}H${x[2]}C${x[2] - bend} ${side} ${x[3] + bend} ${run} ${x[3]} ${run}`;
+  const says = (k: number, cx: number, top: number, tail: string, off: string) => `<g class="bub m${k}"><path class="box" d="M${n(cx - w / 2)} ${n(top)}h${w}v${h}h-${w}z${tail}"/>`
+    + ['Lunch?', off].map((t, i) => `<text class="say${i + 1}" x="${n(cx)}" y="${n(top + h * 0.68)}">${t}</text>`).join('') + '</g>';
+  const half = px === 6 ? 12 : 6.5, feet = run - half, s = px * 2;
+  return `<path class="rail keep" stroke-width="${half * 0.66}" d="${track}"/><path class="t side" pathLength="1" stroke-width="${half * 0.66}" d="${track}"/>` + line(main, 'dr')
+    + people.map((cx, k) => use('person', 'who', cx - 5.5 * px, feet - 11 * px, px) + says(k + 1, cx, feet - 11 * px - h - s * 1.6, sq(cx - s / 2, feet - 11 * px - s * 1.6, s), 'Secret.')).join('')
+    + use('robot', 'ai', ai - 5.5 * px, side - half * 0.33 - 9 * px, px) + says(4, ai + 7 * px + s + w / 2, side - half * 0.33 - 8.6 * px, sq(ai + 7 * px, side - half * 0.33 - 8.6 * px + h / 2 - s / 2, s), '?')
+    + `<text class="lbl" x="${ai}" y="${side + px * 5}">AI assistant</text>`;
+}
+export const chatDesktop = () => svg('d ln', '0 0 1440 460',
+  chat('M1364-1V206a44 44 0 0 1-44 44H120a44 44 0 0 0-44 44V461', 250, 384, 6, [1240, 1070, 900], 950, [124, 46], [1290, 1210, 850, 770], 40));
+export const chatPhone = () => svg('p ln', '0 0 390 600',
+  chat('M363.5-1V286a28 28 0 0 1-28 28H54.5a28 28 0 0 0-28 28V601', 314, 408, 4, [304, 208, 112], 156, [86, 32], [334, 290, 122, 78], 22));
+
 /* ---------- two phones on the line: one square is 50 MB of memory ---------- */
 /** Four days into a test run, before and after the fix; an earlier run went on to almost 3 GB. */
 export const memory = { before: 34, later: 59, after: 11 };
@@ -124,12 +141,12 @@ function phone(x: number, floor: number, p: number, cls: string, full: number, h
 }
 const phones = (x1: number, x2: number, floor: number, p: number) => phone(x1, floor, p, 'ph1', memory.before, memory.later) + phone(x2, floor, p, 'ph2', memory.after);
 export const memoryDesktop = () => svg('d ln', '0 0 1440 450',
-  line('M1364-1V358a44 44 0 0 1-44 44H120a44 44 0 0 0-44 44V451', 'dr') + phones(812, 1072, 388, 23));
+  line('M76-1V358a44 44 0 0 0 44 44H1320a44 44 0 0 1 44 44V451', 'dr') + phones(150, 410, 388, 23));
 export const memoryPhone = () => svg('p ln', '0 0 390 580',
-  line('M363.5-1V446a28 28 0 0 1-28 28H54.5a28 28 0 0 0-28 28V581', 'dr') + phones(42, 200, 459, 19));
+  line('M26.5-1V446a28 28 0 0 0 28 28H335.5a28 28 0 0 1 28 28V581', 'dr') + phones(58, 216, 459, 19));
 
 /* ---------- radar: the line loops once, a beam goes round inside and finds three kinds of trouble ---------- */
-/** x, y are parts of the radius; u is the size of one square. The beam starts at nine o'clock and turns clockwise. */
+/** The line comes down on the right (lane) and loops to the left. x, y are parts of the radius; u is the size of one square. The beam starts at nine o'clock and turns clockwise. */
 function radar(lane: number, cy: number, r: number, u: number, end: number) {
   const at = (deg: number) => `${n(r * Math.cos((deg * Math.PI) / 180))} ${n(r * Math.sin((deg * Math.PI) / 180))}`;
   const beam = [0.9, 0.62, 0.4, 0.22, 0.1].map((o, k) => `<path opacity="${o}" d="M0 0L${at(180 - 13 * k)}A${r} ${r} 0 0 0 ${at(167 - 13 * k)}z"/>`).join('');
@@ -139,10 +156,10 @@ function radar(lane: number, cy: number, r: number, u: number, end: number) {
   const leak = range(4).map((c) => `<path class="bad g${c}" d="${range(c + 1).map((k) => sq(c * p - 2 * p + (p - u) / 2, 1.9 * u - u - k * p, u)).join('')}"/>`).join('');
   const slow = bar(-2.6 * u, -0.9 * u, 1.3 * u, u, 'fine') + bar(-2.6 * u, 0.9 * u, 5.2 * u, u, 'bad long');
   const freeze = bar(-1.3 * u, -1.2 * u, u, 3.1 * u, 'bad') + bar(0.3 * u, -1.2 * u, u, 3.1 * u, 'bad');
-  return `<g transform="translate(${n(lane + r)} ${cy})"><circle class="disc" r="${r}"/>`
+  return `<g transform="translate(${n(lane - r)} ${cy})"><circle class="disc" r="${r}"/>`
     + `<path class="ring" d="M${-r} 0H${r}M0 ${-r}V${r}"/><circle class="ring" r="${n(r * 0.68)}"/><circle class="ring" r="${n(r * 0.34)}"/><g class="beam">${beam}</g>`
     + blip(1, -0.41, -0.47, 'Memory leak', leak) + blip(2, 0.44, -0.47, 'Slow code', slow) + blip(3, 0.42, 0.3, 'Freeze', freeze) + '</g>'
-    + line(`M${lane}-1V${cy}a${r} ${r} 0 0 0 ${2 * r} 0a${r} ${r} 0 0 0 ${-2 * r} 0V${end + 1}`, 'dr');
+    + line(`M${lane}-1V${cy}a${r} ${r} 0 0 1 ${-2 * r} 0a${r} ${r} 0 0 1 ${2 * r} 0V${end + 1}`, 'dr');
 }
-export const radarDesktop = () => svg('d ln', '0 0 1440 500', radar(76, 238, 205, 20, 500));
-export const radarPhone = () => svg('p ln', '0 0 390 700', radar(26.5, 268, 168.5, 16, 700));
+export const radarDesktop = () => svg('d ln', '0 0 1440 500', radar(1364, 238, 205, 20, 500));
+export const radarPhone = () => svg('p ln', '0 0 390 700', radar(363.5, 268, 168.5, 16, 700));

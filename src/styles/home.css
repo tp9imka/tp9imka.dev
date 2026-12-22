@@ -188,24 +188,44 @@ html.ready .odd:not(.told) u { text-decoration: none; font-weight: inherit; }
 .cmd button { font-size: var(--xs); font-weight: 800; padding: .2rem 1.4rem 0; min-height: 44px; background: var(--ink); color: var(--bg); }
 .farm .go { left: 2rem; top: 48.8rem; }
 
-/* 8. memory */
+/* 8. the chat: rests with the assistant switched off, .on switches it on */
+.chat { height: 60rem; }
+.chat h2 { left: 2rem; top: .6rem; width: 31.6rem; }
+.how { left: 2rem; top: 10.8rem; width: 32rem; }
+.sw { left: 4.8rem; top: 44.8rem; min-height: 44px; font-weight: 800; font-size: var(--m); background: none; color: var(--ink); padding: 0; }
+.sw i { position: relative; display: inline-block; vertical-align: -.7rem; margin-right: 1.1rem; width: 5.6rem; height: 3rem; background: var(--trk); box-shadow: inset 0 0 0 .35rem var(--ink); }
+.sw i::after { content: ""; position: absolute; left: .7rem; top: .7rem; width: 1.6rem; height: 1.6rem; background: var(--ink); transition: transform .2s; }
+.on .sw i { background: var(--green); }
+.on .sw i::after { transform: translateX(2.6rem); background: var(--k); }
+.on .sw i { box-shadow: inset 0 0 0 .35rem var(--k); }
+.off-note { left: 4.8rem; top: 49.8rem; width: 31rem; }
+.chat .sm { left: 4.8rem; top: 55.4rem; }
+.rail.keep { display: inline; }
+.side, .say1 { visibility: hidden; }
+.on :is(.side, .say1) { visibility: visible; } .on .say2 { visibility: hidden; }
+.box { fill: var(--trk); }
+.bub text { font-size: 17px; font-weight: 800; text-anchor: middle; fill: var(--ink); }
+.lbl { font-size: 15px; font-weight: 700; text-anchor: middle; fill: var(--soft); }
+.m2 { --n: 1; } .m3 { --n: 2; } .m4 { --n: 1.5; }
+
+/* 9. memory */
 .mem { height: 58rem; }
-.mem h2 { left: 2rem; top: .6rem; width: 32rem; }
+.mem h2 { left: 4.8rem; top: .6rem; width: 32rem; }
 .case { fill: var(--trk); stroke: var(--ink); stroke-width: 5; }
 .fill { fill: var(--red); }
 .more { fill: none; stroke: var(--bad-line); stroke-width: 3; }
 .ph2 .fill { fill: var(--green); }
 .caps { left: 0; top: 0; }
 .caps li { position: absolute; top: 13.2rem; width: 14rem; font-size: var(--s); line-height: 1.25; }
-.caps li:nth-child(1) { left: 4.2rem; } .caps li:nth-child(2) { left: 20rem; }
+.caps li:nth-child(1) { left: 5.8rem; } .caps li:nth-child(2) { left: 21.6rem; }
 .caps b { display: block; font-size: var(--m); }
-.mem .sm { left: 4.8rem; top: 49.6rem; width: 31rem; }
+.mem .sm { left: 2rem; top: 49.6rem; width: 32rem; }
 
-/* 9. radar */
+/* 10. radar */
 .scan { --s: .9s; height: 70rem; }
 .scan.replay { --s: 0s; }
-.scan h2 { left: 4.8rem; top: 0; width: 32rem; }
-.say { left: 4.8rem; top: 46.6rem; width: 32.4rem; }
+.scan h2 { left: 2rem; top: 0; width: 32rem; }
+.say { left: 2rem; top: 46.6rem; width: 32.4rem; }
 .scan .go { display: flex; flex-wrap: wrap; gap: 0 2.4rem; margin-top: .4rem; }
 .disc { fill: var(--trk); }
 .ring { fill: none; stroke: var(--lo); stroke-width: 2.5; }
@@ -216,11 +236,11 @@ html.ready .odd:not(.told) u { text-decoration: none; font-weight: inherit; }
 .long { transform-box: fill-box; transform-origin: 0 50%; }
 .tag { font-size: 17px; font-weight: 800; text-anchor: middle; fill: var(--ink); stroke: var(--trk); stroke-width: 7; paint-order: stroke; stroke-linejoin: round; }
 
-/* 10. your move */
+/* 11. your move */
 .end { height: 35rem; color: var(--k); }
 .end::before { content: ""; position: absolute; inset: 0 var(--bl); background: var(--yellow); }
-.end h2 { left: 4.8rem; top: 3.4rem; }
-.end .count { left: 4.8rem; top: 9.6rem; font-weight: 700; }
+.end h2 { left: 2rem; top: 3.4rem; }
+.end .count { left: 2rem; top: 9.6rem; font-weight: 700; }
 .end .cv { left: 2rem; right: 2rem; top: 13.4rem; }
 .end .btn { width: 100%; min-height: 6rem; background: var(--k); color: #fff; }
 .end ul { left: 2rem; right: 2rem; top: 21rem; display: flex; flex-wrap: wrap; gap: 0 2.6rem; font-size: var(--m); font-weight: 800; }
@@ -242,6 +262,22 @@ html.ready .odd:not(.told) u { text-decoration: none; font-weight: inherit; }
 .blokks.replay .dr.fr { --from: 0s; } .blokks.replay .late { animation: none !important; }
 .inbox .p .dr { --t: .7s; } .inbox .dr.f { --from: .15s; --t: .45s; } .inbox .p .f { --from: .35s; }
 .farm .dr { --t: .4s; } .farm .f { --from: .4s; } .farm .late { --from: 2.8s; }
+.chat .dr { --t: .9s; }
+/* first "Lunch?" with the assistant on, then the switch goes off and "Secret." does not reach it */
+:is(.armed, .play) :is(.side, .say1) { visibility: visible; }
+.chat:is(.armed, .play) .side { stroke-dasharray: 1; animation: draw .4s .75s linear both, undraw .4s 2.9s linear forwards; }
+@keyframes undraw { to { stroke-dashoffset: -1; } }
+.chat:is(.armed, .play) .box { animation: on .1s calc(1s + var(--n, 0) * .18s) linear both; }
+.chat:is(.armed, .play) .say1 { animation: on .1s calc(1s + var(--n, 0) * .18s) linear both, off .1s 3.3s linear forwards; }
+.chat:is(.armed, .play) .say2 { animation: on .1s calc(3.6s + var(--n, 0) * .18s) linear both; }
+.chat:is(.armed, .play) .sw i { animation: sw-off .01s 2.9s linear both; }
+.chat:is(.armed, .play) .sw i::after { animation: sw-knob .2s 2.8s linear both; }
+@keyframes sw-off { from { background: var(--green); box-shadow: inset 0 0 0 .35rem var(--k); } }
+@keyframes sw-knob { from { transform: translateX(2.6rem); background: var(--k); } }
+.sent.on .side { stroke-dasharray: 1; animation: draw .4s linear both; }
+.sent:not(.on) .side { visibility: visible; stroke-dasharray: 1; animation: undraw .4s linear both; }
+.sent .say1 { animation: on .1s calc(.4s + var(--n, 0) * .18s) linear both; }
+.sent .say2 { animation: on .1s calc(.4s + var(--n, 0) * .18s) linear both; }
 .mem .dr { --t: 1s; } .mem .p .dr { --t: .7s; } .scan .dr { --t: 1s; }
 .q > :nth-child(2) { --i: 1; } .q > :nth-child(3) { --i: 2; } .q > :nth-child(4) { --i: 3; } .q > :nth-child(5) { --i: 4; } .q > :nth-child(6) { --i: 5; } .q > :nth-child(7) { --i: 6; } .q > :nth-child(8) { --i: 7; }
 .q > :nth-child(9) { --i: 8; } .q > :nth-child(10) { --i: 9; } .q > :nth-child(11) { --i: 10; } .q > :nth-child(12) { --i: 11; } .q > :nth-child(13) { --i: 12; } .q > :nth-child(14) { --i: 13; } .q > :nth-child(15) { --i: 14; }
@@ -372,17 +408,26 @@ html.ready .odd:not(.told) u { text-decoration: none; font-weight: inherit; }
   .farm h2 { left: 8rem; top: .6rem; width: 56rem; }
   .cmd { left: 8rem; top: 34.2rem; width: auto; max-width: 56.4rem; }
   .cmd code { font-size: max(13px, 1.5rem); padding: 1rem 1.4rem .8rem; }
-  .farm .go { left: 8rem; top: 39.6rem; }
+  .farm .go { left: 8rem; top: calc(34.2rem + max(5.4rem, 47px)); }
   .job { --jx: -90px; }
 
+  .chat { height: 46rem; }
+  .chat h2 { left: 13rem; top: 1rem; width: 56rem; }
+  .how { left: 13rem; top: 11rem; width: 54rem; }
+  .sw { left: 13rem; top: 28.4rem; }
+  .off-note { left: 13rem; top: 34.4rem; width: 54rem; }
+  .chat .sm { left: 13rem; top: 38.4rem; }
+  .bub text { font-size: 23px; }
+  .lbl { font-size: 18px; }
+
   .mem { height: 45rem; }
-  .mem h2 { left: 13rem; top: 4rem; width: 56rem; }
+  .mem h2 { left: 78rem; top: 4rem; width: 54rem; }
   .caps li { top: 4rem; width: 25.6rem; }
-  .caps li:nth-child(1) { left: 81.4rem; } .caps li:nth-child(2) { left: 107.4rem; }
-  .mem .sm { left: 13rem; top: 19.4rem; width: 46rem; }
+  .caps li:nth-child(1) { left: 15.2rem; } .caps li:nth-child(2) { left: 41.2rem; }
+  .mem .sm { left: 78rem; top: 19.4rem; width: 46rem; }
   .scan { height: 50rem; }
-  .scan h2 { left: 58rem; top: 12.6rem; width: 72rem; }
-  .say { left: 58rem; top: 18.6rem; width: 70rem; text-wrap: pretty; }
+  .scan h2 { left: 13rem; top: 12.6rem; width: 72rem; }
+  .say { left: 13rem; top: 18.6rem; width: 70rem; text-wrap: pretty; }
   .scan .go { gap: 0 4rem; margin-top: 1rem; }
   .tag { font-size: 22px; }
 
@@ -391,7 +436,7 @@ html.ready .odd:not(.told) u { text-decoration: none; font-weight: inherit; }
   .end .count { left: 15rem; top: 23rem; }
   .end .cv { left: 15rem; right: auto; top: 15.8rem; }
   .end .btn { width: 24rem; min-height: 6.4rem; }
-  .end ul { left: auto; right: 6.4rem; top: 6rem; gap: 0 4rem; }
+  .end ul { left: auto; right: 13rem; top: 6rem; gap: 0 4rem; }
   .end li:first-child { flex-basis: auto; }
   .end li a { min-height: max(44px, 4.8rem); }
 }

@@ -3,10 +3,10 @@
 
 export const n = (v: number) => +v.toFixed(1);
 export const svg = (cls: string, box: string, body: string) => `<svg class="${cls}" viewBox="${box}" aria-hidden="true">${body}</svg>`;
-/** The one thick line. */
-export const line = (d: string, cls = '') => `<path class="l ${cls}" d="${d}"/>`;
+/** The one thick line. With "dr" it is drawn from its start to its end, over a pale track that shows the way. */
+export const line = (d: string, cls = '') => (cls ? `<path class="rail" d="${d}"/>` : '') + `<path class="l ${cls}" pathLength="1" d="${d}"/>`;
 /** A thinner strand of it. */
-export const strand = (d: string, w: number, cls = '') => `<path class="t ${cls}" stroke-width="${w}" d="${d}"/>`;
+export const strand = (d: string, w: number, cls = '') => (cls ? `<path class="rail" stroke-width="${w}" d="${d}"/>` : '') + `<path class="t ${cls}" pathLength="1" stroke-width="${w}" d="${d}"/>`;
 const sq = (x: number, y: number, s: number) => `M${n(x)} ${n(y)}h${s}v${s}h-${s}z`;
 const range = (k: number) => [...Array(k).keys()];
 
@@ -72,24 +72,30 @@ export function voice(levels: number[], x0: number, x1: number, y: number, amp: 
 
 /* ---------- inbox wall with one opening ---------- */
 export const inboxDesktop = () => svg('d ln', '0 0 700 420',
-  line('M76-1V138a44 44 0 0 0 44 44H701', 'dn')
-  + strand([240, 298, 356].map((y) => `M76 ${y - 82}V${y - 24}a24 24 0 0 0 24 24H586`).join(''), 8)
+  line('M76-1V138a44 44 0 0 0 44 44H701', 'dr')
+  + [240, 298, 356].map((y) => strand(`M76 ${y - 82}V${y - 24}a24 24 0 0 0 24 24H586`, 8, 'dr f')).join('')
   + '<path class="wall" d="M608 104h24v46h-24zM608 214h24v172h-24z"/>'
   + use('robot', 'bot', 340, 114, 5) + '<rect class="hit h1" x="650" y="170" width="24" height="24"/>'
   + [240, 298, 356].map((y, i) => `<rect class="hit h${i + 2}" x="584" y="${y - 12}" width="24" height="24"/>`).join(''));
 export const inboxPhone = () => svg('p ln', '0 0 390 412',
-  line('M363.5-1V92a28 28 0 0 1-28 28H54.5', 'lt') + line('M55 120h-.5a28 28 0 0 0-28 28v4a28 28 0 0 0 28 28H335.5a28 28 0 0 1 28 28V413', 'dn')
-  + strand([240, 300, 360].map((y) => `M26.5 ${y - 80}V${y - 16}a16 16 0 0 0 16 16H306`).join(''), 5)
+  line('M363.5-1V92a28 28 0 0 1-28 28H54.5a28 28 0 0 0-28 28v4a28 28 0 0 0 28 28H335.5a28 28 0 0 1 28 28V413', 'dr')
+  + [240, 300, 360].map((y) => strand(`M26.5 ${y - 80}V${y - 16}a16 16 0 0 0 16 16H306`, 5, 'dr f')).join('')
   + '<path class="wall" d="M318 133h13v25h-13zM318 202h13v186h-13z"/>'
   + use('robot', 'bot', 160, 77.5, 4) + '<rect class="hit h1" x="339" y="172" width="16" height="16"/>'
   + [240, 300, 360].map((y, i) => `<rect class="hit h${i + 2}" x="302" y="${y - 8}" width="16" height="16"/>`).join(''));
+
+/* ---------- Blokks: the line meets the phone, goes round it both ways and leaves at the bottom ---------- */
+export const adDesktop = () => svg('d ln', '830 0 610 460', line('M829 244H1142', 'dr') + line('M1364 436V461', 'dr late')
+  + line('M1142 246V114a26 26 0 0 1 26-26H1338a26 26 0 0 1 26 26V438', 'dr fr') + line('M1142 242V438a26 26 0 0 0 26 26H1338a26 26 0 0 0 26-26', 'dr fr'));
+export const adPhone = () => svg('p ln', '0 0 390 440', line('M317-1V20a28 28 0 0 1-28 28H54.5a28 28 0 0 0-28 28V441', 'dr')
+  + line('M26.5 130V115a15 15 0 0 1 15-15H194.5a15 15 0 0 1 15 15V400a15 15 0 0 1-15 15H41.5a15 15 0 0 1-15-15V385', 'dr fr'));
 
 /* ---------- farmout: one lead, three workers, one reviewed change ---------- */
 export function farmDesktop() {
   const lanes = [182, 244, 306], at = (k: number) => 174 + 8 * k;
   return svg('d ln', '700 0 740 440',
-    line('M699 182H848', 'rt') + line('M1236 182H1320a44 44 0 0 1 44 44V441', 'dn late')
-    + lanes.map((y, k) => strand(`M846 ${at(k)}C880 ${at(k)} 878 ${y} 912 ${y}H1170C1204 ${y} 1202 ${at(k)} 1238 ${at(k)}`, 8, 'f')).join('')
+    line('M699 182H848', 'dr') + line('M1236 182H1320a44 44 0 0 1 44 44V441', 'dr late')
+    + lanes.map((y, k) => strand(`M846 ${at(k)}C880 ${at(k)} 878 ${y} 912 ${y}H1170C1204 ${y} 1202 ${at(k)} 1238 ${at(k)}`, 8, 'dr f')).join('')
     + use('lead', 'boss', 772, 98, 6)
     + lanes.map((y, k) => use('robot', `w w${k + 1}`, 924 + 74 * k, y - 49, 5) + `<rect class="job" x="${986 + 74 * k}" y="${y - 24}" width="20" height="20"/>`).join('')
     + '<path class="ok" d="M1212 158h128v48h-128z"/><text class="okt" x="1276" y="189">Reviewed</text>');
@@ -97,8 +103,8 @@ export function farmDesktop() {
 export function farmPhone() {
   const lanes = [106, 166, 226], at = (k: number) => n(161.7 + 4.3 * k);
   return svg('p ln', '0 0 390 550',
-    line('M363.5-1V16a28 28 0 0 1-28 28H54.5a28 28 0 0 0-28 28V138a28 28 0 0 0 28 28H106', 'dn') + line('M328 166h7.5a28 28 0 0 1 28 28V551', 'dn late')
-    + lanes.map((y, k) => strand(`M104 ${at(k)}C124 ${at(k)} 122 ${y} 142 ${y}H290C310 ${y} 308 ${at(k)} 330 ${at(k)}`, 4.4, 'f')).join('')
+    line('M363.5-1V16a28 28 0 0 1-28 28H54.5a28 28 0 0 0-28 28V138a28 28 0 0 0 28 28H106', 'dr') + line('M328 166h7.5a28 28 0 0 1 28 28V551', 'dr late')
+    + lanes.map((y, k) => strand(`M104 ${at(k)}C124 ${at(k)} 122 ${y} 142 ${y}H290C310 ${y} 308 ${at(k)} 330 ${at(k)}`, 4.4, 'dr f')).join('')
     + use('lead', 'boss', 50, 111.5, 4)
     + lanes.map((y, k) => use('robot', `w w${k + 1}`, 146 + 38 * k, y - 38, 4) + `<rect class="job" x="${193 + 38 * k}" y="${y - 14}" width="12" height="12"/>`).join('')
     + '<path class="ok" d="M268 248h102v36h-102z"/><text class="okt" x="319" y="272">Reviewed</text>');
@@ -118,9 +124,9 @@ function phone(x: number, floor: number, p: number, cls: string, full: number, h
 }
 const phones = (x1: number, x2: number, floor: number, p: number) => phone(x1, floor, p, 'ph1', memory.before, memory.later) + phone(x2, floor, p, 'ph2', memory.after);
 export const memoryDesktop = () => svg('d ln', '0 0 1440 450',
-  line('M1364-1V358a44 44 0 0 1-44 44H1290', 'dn') + line('M1291 402H120a44 44 0 0 0-44 44V451', 'lt late') + phones(812, 1072, 388, 23));
+  line('M1364-1V358a44 44 0 0 1-44 44H120a44 44 0 0 0-44 44V451', 'dr') + phones(812, 1072, 388, 23));
 export const memoryPhone = () => svg('p ln', '0 0 390 580',
-  line('M363.5-1V446a28 28 0 0 1-28 28H330', 'dn') + line('M331 474H54.5a28 28 0 0 0-28 28V581', 'lt late') + phones(42, 200, 459, 19));
+  line('M363.5-1V446a28 28 0 0 1-28 28H54.5a28 28 0 0 0-28 28V581', 'dr') + phones(42, 200, 459, 19));
 
 /* ---------- radar: the line loops once, a beam goes round inside and finds three kinds of trouble ---------- */
 /** x, y are parts of the radius; u is the size of one square. The beam starts at nine o'clock and turns clockwise. */
@@ -136,7 +142,7 @@ function radar(lane: number, cy: number, r: number, u: number, end: number) {
   return `<g transform="translate(${n(lane + r)} ${cy})"><circle class="disc" r="${r}"/>`
     + `<path class="ring" d="M${-r} 0H${r}M0 ${-r}V${r}"/><circle class="ring" r="${n(r * 0.68)}"/><circle class="ring" r="${n(r * 0.34)}"/><g class="beam">${beam}</g>`
     + blip(1, -0.41, -0.47, 'Memory leak', leak) + blip(2, 0.44, -0.47, 'Slow code', slow) + blip(3, 0.42, 0.3, 'Freeze', freeze) + '</g>'
-    + `<path class="l loop" pathLength="1" d="M${lane}-1V${cy}a${r} ${r} 0 0 0 ${2 * r} 0a${r} ${r} 0 0 0 ${-2 * r} 0V${end + 1}"/>`;
+    + line(`M${lane}-1V${cy}a${r} ${r} 0 0 0 ${2 * r} 0a${r} ${r} 0 0 0 ${-2 * r} 0V${end + 1}`, 'dr');
 }
 export const radarDesktop = () => svg('d ln', '0 0 1440 500', radar(76, 238, 205, 20, 500));
 export const radarPhone = () => svg('p ln', '0 0 390 700', radar(26.5, 268, 168.5, 16, 700));

@@ -1,5 +1,5 @@
 ---
-import { line, svg, triesDesktop, triesPhone } from '../../lib/draw';
+import { adDesktop, adPhone, line, svg, triesDesktop, triesPhone } from '../../lib/draw';
 ---
 <div class="row r1">
   <Fragment set:html={svg('ret d', '0 0 1440 88', line('M1364-1a45 45 0 0 1-44 45H820'))} />
@@ -11,8 +11,7 @@ import { line, svg, triesDesktop, triesPhone } from '../../lib/draw';
   </section>
   <section class="s blokks" data-scene="2600">
     <picture><source srcset="/img/ad-chair.avif" type="image/avif" /><img src="/img/ad-chair.webp" width="360" height="640" loading="lazy" decoding="async" alt="A still from a vertical video ad: a green desk chair in the desert. It says: Working remotely." /></picture>
-    <Fragment set:html={svg('d ln', '830 0 610 460', line('M829 244H1142', 'rt') + '<rect class="l fr" x="1142" y="88" width="222" height="376" rx="26"/>' + line('M1364 430V461', 'dn'))} />
-    <Fragment set:html={svg('p ln', '0 0 390 440', line('M317-1V20a28 28 0 0 1-28 28H54.5a28 28 0 0 0-28 28V441', 'dn') + '<rect class="l fr" x="26.5" y="100" width="183" height="315" rx="15"/>')} />
+    <Fragment set:html={adDesktop() + adPhone()} />
     <h2>Blokks. <span>One brief in, a&nbsp;video ad out.</span></h2>
     <p class="sm">I'm a co-founder. This is a still from an example ad. The brief: "A desk chair. In the desert."</p>
     <p class="go"><a href="https://blokks.app">See blokks.app</a></p>

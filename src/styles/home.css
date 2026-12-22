@@ -10,8 +10,11 @@ main svg.d { display: none; }
 .v, .v2 { fill: none; stroke: var(--ink); stroke-width: 3.4; }
 .pa { fill: var(--pa, var(--ink)); }
 .pb { fill: var(--pb, var(--lo)); }
-.l:not(.fr), .t, .v { transition: stroke .5s; }
-html.merged :is(.l:not(.fr), .t) { stroke: var(--good-line); }
+.rail { display: none; fill: none; stroke: var(--trk); }
+.rail:not([stroke-width]) { stroke-width: var(--w); }
+:is(.armed, .play) .rail { display: inline; }
+.l, .t, .v { transition: stroke .5s; }
+html.merged :is(.l, .t) { stroke: var(--good-line); }
 
 /* 1. the name */
 .hero { position: relative; }
@@ -143,7 +146,6 @@ html.ready .odd:not(.told) u { text-decoration: none; font-weight: inherit; }
 
 /* 4. blokks */
 .blokks { height: 44rem; }
-.fr { fill: none; }
 .blokks picture { left: 3.3rem; top: 10.6rem; width: 17rem; height: 30.2rem; }
 .blokks img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .blokks h2 { left: 23.4rem; top: 10rem; width: 14.6rem; }
@@ -229,15 +231,18 @@ html.ready .odd:not(.told) u { text-decoration: none; font-weight: inherit; }
 
 /* pictures: first frame while .armed, runs in .play, then both classes go and the page rests */
 .armed * { animation-play-state: paused !important; }
-@keyframes rt { from { clip-path: inset(0 100% 0 0) stroke-box; } to { clip-path: inset(0) stroke-box; } }
-@keyframes lt { from { clip-path: inset(0 0 0 100%) stroke-box; } to { clip-path: inset(0) stroke-box; } }
-@keyframes dn { from { clip-path: inset(0 0 100% 0) stroke-box; } to { clip-path: inset(0) stroke-box; } }
 @keyframes on { from { opacity: 0; } to { opacity: 1; } }
 @keyframes off { from { opacity: 1; } to { opacity: 0; } }
-:is(.armed, .play) .ln .rt { animation: rt .45s linear both; }
-:is(.armed, .play) .ln .lt { animation: lt .45s linear both; }
-:is(.armed, .play) .ln .dn { animation: dn .35s linear both; }
-.replay .ln .l:not(.late):not(.fr) { animation: none !important; }
+/* the line is always drawn from its start to its end, one piece after another; --t is how long, --from is when */
+:is(.armed, .play) .dr { stroke-dasharray: 1; animation: draw var(--t, .5s) var(--from, 0s) linear both; }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.replay .l.dr:not(.late, .fr) { animation: none !important; }
+.blokks .dr { --t: .35s; } .blokks .p .dr { --t: .65s; }
+.blokks .dr.fr { --from: .35s; --t: .5s; } .blokks .dr.late { --from: .85s; --t: .08s; }
+.blokks.replay .dr.fr { --from: 0s; } .blokks.replay .late { animation: none !important; }
+.inbox .p .dr { --t: .7s; } .inbox .dr.f { --from: .15s; --t: .45s; } .inbox .p .f { --from: .35s; }
+.farm .dr { --t: .4s; } .farm .f { --from: .4s; } .farm .late { --from: 2.8s; }
+.mem .dr { --t: 1s; } .mem .p .dr { --t: .7s; } .scan .dr { --t: 1s; }
 .q > :nth-child(2) { --i: 1; } .q > :nth-child(3) { --i: 2; } .q > :nth-child(4) { --i: 3; } .q > :nth-child(5) { --i: 4; } .q > :nth-child(6) { --i: 5; } .q > :nth-child(7) { --i: 6; } .q > :nth-child(8) { --i: 7; }
 .q > :nth-child(9) { --i: 8; } .q > :nth-child(10) { --i: 9; } .q > :nth-child(11) { --i: 10; } .q > :nth-child(12) { --i: 11; } .q > :nth-child(13) { --i: 12; } .q > :nth-child(14) { --i: 13; } .q > :nth-child(15) { --i: 14; }
 :is(.armed, .play) .q0 .a { animation: on .1s calc(.1s + var(--i, 0) * .03s) linear both, off .2s calc(.8s + var(--i, 0) * .04s) linear forwards; }
@@ -246,8 +251,8 @@ html.ready .odd:not(.told) u { text-decoration: none; font-weight: inherit; }
 :is(.armed, .play) .q2 .r { animation: on .2s calc(1.7s + var(--i, 0) * .05s) linear both; }
 :is(.armed, .play) .qx { animation: on .2s .75s linear both; }
 :is(.armed, .play) .b2 { animation: on .2s 2.4s linear both; }
-:is(.armed, .play) .fr { animation: dn .5s .7s linear both; }
-:is(.armed, .play) picture { animation: shade 1.1s 1.1s cubic-bezier(.5, 0, .2, 1) both; }
+:is(.armed, .play) picture { animation: shade 1.1s .85s cubic-bezier(.5, 0, .2, 1) both; }
+.replay picture { animation-delay: .5s; }
 @keyframes shade { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
 .hit { --hx: -44px; } .h1.hit { --hx: -80px; }
 :is(.armed, .play) .hit { animation: hit .5s var(--d) both; }
@@ -261,9 +266,6 @@ html.ready .odd:not(.told) u { text-decoration: none; font-weight: inherit; }
 :is(.armed, .play) .ph1 .more { animation: up .9s 1.6s linear both; }
 :is(.armed, .play) .ph2 .fill { animation: up .4s 2.7s linear both; }
 @keyframes up { from { clip-path: inset(100% -3px -3px) stroke-box; } to { clip-path: inset(-3px) stroke-box; } }
-.mem:is(.armed, .play) .ln .late { animation-delay: .1s; }
-:is(.armed, .play) .ln .loop { stroke-dasharray: 1; animation: loop 1s linear both; }
-@keyframes loop { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 :is(.armed, .play) .beam { animation: on .15s var(--s) linear both, spin 2.4s var(--s) linear both; }
 @keyframes spin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
 .p1 { --at: .32s; } .p2 { --at: .89s; } .p3 { --at: 1.44s; } /* when the beam is there: angle / 360 x 2.4 s */
@@ -275,7 +277,6 @@ html.ready .odd:not(.told) u { text-decoration: none; font-weight: inherit; }
 .g1 { --g: .3s; } .g2 { --g: .6s; } .g3 { --g: .9s; }
 :is(.armed, .play) :is(.g1, .g2, .g3) { animation: on .08s calc(var(--s) + var(--at) + var(--g)) linear both; }
 .ok { transform-box: fill-box; transform-origin: 50% 50%; }
-.farm:is(.armed, .play) .f { animation: rt .5s .35s linear both; }
 .job { --jx: -60px; }
 :is(.armed, .play) .job { animation: job .5s .8s cubic-bezier(.3, 0, .2, 1) both; }
 @keyframes job { from { transform: translate(var(--jx), 0); opacity: 0; } }
@@ -283,7 +284,6 @@ html.ready .odd:not(.told) u { text-decoration: none; font-weight: inherit; }
 :is(.armed, .play) .w2 { animation-delay: 1.4s; } :is(.armed, .play) .w3 { animation-delay: 1.5s; }
 @keyframes hop { 0% { transform: none; } 50% { transform: translate(0, -4px); } to { transform: none; } }
 :is(.armed, .play) :is(.ok, .okt) { animation: on .2s 3s linear both; }
-.farm:is(.armed, .play) .ln .late { animation-delay: 2.8s; }
 
 @media (min-width: 1000px) {
   main svg.d { display: block; } main svg.p { display: none; }

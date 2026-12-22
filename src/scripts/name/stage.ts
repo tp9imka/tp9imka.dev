@@ -56,7 +56,7 @@ export function initName(): void {
       band!.classList.toggle('w1', !flip);
     }
     head!.textContent = v.head;
-    why!.textContent = !touched && !still && v.tone === 'wait' ? 'An agent wrote Vain. A check caught it. Now only you can approve it.' : v.why;
+    why!.textContent = !touched && !still && v.tone === 'wait' ? 'An agent wrote Vain. A check caught it. Only you approve.' : v.why;
     for (const el of stamps) {
       const name = el.dataset.check as 'tested' | 'read' | 'yes';
       const seenVersion = crew[name];

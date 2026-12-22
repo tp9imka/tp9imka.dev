@@ -1,6 +1,5 @@
 // Build-time drawing helpers. Every picture is plain SVG made here, so the page is complete without any script.
 // Desktop drawings use a 1440-wide sheet, phone drawings a 390-wide one; 1rem is 10 units of either.
-import race from '../data/race.json';
 
 export const n = (v: number) => +v.toFixed(1);
 export const svg = (cls: string, box: string, body: string) => `<svg class="${cls}" viewBox="${box}" aria-hidden="true">${body}</svg>`;
@@ -105,36 +104,20 @@ export function farmPhone() {
     + '<path class="ok" d="M268 248h102v36h-102z"/><text class="okt" x="319" y="272">Reviewed</text>');
 }
 
-/* ---------- the planner room: one recorded run, turned so it goes the way the line goes ---------- */
-type Point = number[];
-const S = 40;
-const pt = ([x, y]: Point): [number, number] => [n(-y * S), n(-x * S)];
-const poly = (pts: Point[]) => 'M' + pts.map((q) => pt(q).join(' ')).join('L');
-const reached = race.paths.filter((r) => r.outcome === 'reached');
-const lost = race.paths.filter((r) => r.outcome !== 'reached');
-export const planners = { all: race.paths.length, reached: reached.length };
-type Obstacle = { type: string; x0?: number; y0?: number; x1?: number; y1?: number; cx?: number; cy?: number; hx?: number; hy?: number };
-const things = race.world.obstacles as Obstacle[];
-const walls = things.filter((o) => o.type === 'wall').map((o) => `M${pt([o.x0!, o.y0!]).join(' ')}L${pt([o.x1!, o.y1!]).join(' ')}`).join('');
-const boxes = things.filter((o) => o.type === 'box').map((o) => {
-  const [x, y] = pt([o.cx! + o.hx!, o.cy! + o.hy!]), w = n(2 * o.hy! * S);
-  return `M${x} ${y}h${w}v${n(2 * o.hx! * S)}h-${w}z`;
-}).join('');
-export const roomDefs = `<svg width="0" height="0" class="sr" aria-hidden="true"><defs><path id="walls" d="${walls}"/><path id="boxes" d="${boxes}"/>`
-  + `<path id="rok" d="${reached.map((r) => poly(r.pts)).join('')}"/><path id="rno" d="${lost.map((r) => poly(r.pts)).join('')}"/>`
-  + `<path id="xno" d="${lost.map((r) => { const [x, y] = pt(r.pts.at(-1)!); return `M${n(x - 7)} ${n(y - 7)}l14 14m0-14l-14 14`; }).join('')}"/></defs></svg>`;
-const [bx, by] = pt(race.world.b);
-const room = (tf: string) => `<g transform="${tf}"><use href="#boxes" class="desk"/><use href="#walls" class="walls"/>`
-  + '<g class="runs"><use href="#rno" class="ghost"/><use href="#rok" class="ghost"/></g><g class="res"><use href="#rno" class="rno"/><use href="#rok" class="rok"/><use href="#xno" class="xno"/></g>'
-  + `<circle class="goal" r="17"/><circle class="goal" cx="${bx}" cy="${by}" r="17"/></g>`;
-const dot = (x: number, y: number, t: string) => `<text class="ab" x="${n(x)}" y="${n(y)}">${t}</text>`;
-export const arenaDesktop = () => svg('d ln', '0 0 1440 408',
-  line('M1364-1V84a44 44 0 0 1-44 44H1236', 'dn') + line(`M${n(1236 + bx)} ${n(128 + by)}H120a44 44 0 0 0-44 44V409`, 'lt late')
-  + room('translate(1236 128)') + dot(1236, 135, 'A') + dot(1236 + bx, 135 + by, 'B'));
-export function arenaPhone() {
-  const k = 26 / S, ax = 106, ay = 168, x = ax + by * k, y = ay - bx * k;
-  return svg('p ln', '0 0 390 552',
-    line(`M363.5-1V68a28 28 0 0 1-28 28H${ax + 28}`, 'lt') + line(`M${ax + 29} 96h-1a28 28 0 0 0-28 28V${ay}`, 'dn')
-    + line(`M${n(x)} ${n(y)}V446a28 28 0 0 1-28 28H54.5a28 28 0 0 0-28 28V553`, 'dn late')
-    + room(`translate(${ax} ${ay}) scale(${k.toFixed(4)}) rotate(-90)`) + dot(ax, ay + 5, 'A') + dot(x, y + 5, 'B'));
+/* ---------- two phones on the line: one square is 50 MB of memory ---------- */
+/** Four days into a test run, before and after the fix; an earlier run went on to almost 3 GB. */
+export const memory = { before: 34, later: 59, after: 11 };
+function phone(x: number, floor: number, p: number, cls: string, full: number, hollow = full) {
+  const s = p * 0.84, pad = p * 0.55, w = 6 * p - (p - s) + 2 * pad, h = 10 * p - (p - s) + 2 * pad, top = floor - h;
+  const cells = (from: number, to: number, size: number) => range(to - from).map((k) => {
+    const c = from + k, o = (s - size) / 2;
+    return sq(x + pad + (c % 6) * p + o, floor - pad - s - Math.floor(c / 6) * p + o, n(size));
+  }).join('');
+  return `<g class="ph ${cls}"><rect class="case" x="${n(x)}" y="${n(top)}" width="${n(w)}" height="${n(h)}" rx="${n(p * 0.7)}"/>`
+    + `<path class="fill" d="${cells(0, full, s)}"/>${hollow > full ? `<path class="more" d="${cells(full, hollow, s - 4)}"/>` : ''}</g>`;
 }
+const phones = (x1: number, x2: number, floor: number, p: number) => phone(x1, floor, p, 'ph1', memory.before, memory.later) + phone(x2, floor, p, 'ph2', memory.after);
+export const memoryDesktop = () => svg('d ln', '0 0 1440 500',
+  line('M1364-1V358a44 44 0 0 1-44 44H1290', 'dn') + line('M1291 402H120a44 44 0 0 0-44 44V501', 'lt late') + phones(812, 1072, 388, 23));
+export const memoryPhone = () => svg('p ln', '0 0 390 770',
+  line('M363.5-1V446a28 28 0 0 1-28 28H330', 'dn') + line('M331 474H54.5a28 28 0 0 0-28 28V771', 'lt late') + phones(42, 200, 459, 19));

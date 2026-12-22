@@ -16,7 +16,7 @@ self-hosted. No analytics, no third-party scripts, no scroll effects.
 src/
   components/home/  page sections
   content/          systems/*.md (content collection)
-  data/             speech.ts (saved model answers), race.json (one recorded planner run)
+  data/             speech.ts (saved model answers)
   lib/              letter grids and drawings, made at build time
   scripts/          name/crew.ts (pure simulation), name/stage.ts (DOM), speech, scenes
   styles/           tokens.css, global.css, home.css, inner.css
@@ -49,6 +49,6 @@ response. A push to `main` goes live.
 
 ## Evidence rule
 
-Every number on the page has a source I can show. The speech answers and the
-planner run are saved output, kept in `src/data`. The robots and the inbox picture
-are demos and say so.
+Every number on the page has a source I can show. The speech answers are
+saved output, kept in `src/data`. The robots and the inbox picture are demos and
+say so.

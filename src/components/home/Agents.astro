@@ -1,5 +1,5 @@
 ---
-import { arenaDesktop, arenaPhone, farmDesktop, farmPhone, inboxDesktop, inboxPhone, planners, roomDefs } from '../../lib/draw';
+import { farmDesktop, farmPhone, inboxDesktop, inboxPhone, memoryDesktop, memoryPhone } from '../../lib/draw';
 const attempts = [['Read a chat in its folder', 'Allowed'], ['Read a file outside it', 'Denied, logged'], ['Run a shell command', 'Denied, logged'], ['Post to a group', 'Denied, logged']];
 ---
 <div class="row r2">
@@ -19,9 +19,17 @@ const attempts = [['Read a chat in its folder', 'Allowed'], ['Read a file outsid
     <p class="go"><a href="https://github.com/tp9imka/farmout">Open source, on GitHub<span class="sr">: farmout</span></a></p>
   </section>
 </div>
-<Fragment set:html={roomDefs} />
-<section class="s arena" data-scene="4200">
-  <Fragment set:html={arenaDesktop() + arenaPhone()} />
-  <h2>{planners.all} path planners go from A to B. {planners.reached}&nbsp;got&nbsp;there.</h2>
-  <p class="sm">A simulated run from my open-source research project.</p>
+<section class="s mem" data-scene="3600">
+  <Fragment set:html={memoryDesktop() + memoryPhone()} />
+  <h2>At work, our app kept every chat you opened in memory. I&nbsp;fixed&nbsp;it.</h2>
+  <ul class="caps">
+    <li><b>Before</b> 1.7&nbsp;GB on day&nbsp;four. Another&nbsp;run: almost&nbsp;3&nbsp;GB.</li>
+    <li><b>After</b> 550&nbsp;MB on day&nbsp;four.</li>
+  </ul>
+  <p class="sm">One square is 50 MB. Long test runs by our test team, May and December 2025.</p>
+  <div class="radar">
+    <h3>Leaks come back. So I built Radar.</h3>
+    <p>It finds memory leaks, slow code and freezes in Flutter apps, and it can fail a build that leaks.</p>
+    <p class="go"><a href="https://github.com/tp9imka/flutter-leak-radar">Open source, on GitHub<span class="sr">: Radar</span></a></p>
+  </div>
 </section>

@@ -186,20 +186,19 @@ html.ready .odd:not(.told) u { text-decoration: none; font-weight: inherit; }
 .cmd button { font-size: var(--xs); font-weight: 800; padding: .2rem 1.4rem 0; min-height: 44px; background: var(--ink); color: var(--bg); }
 .farm .go { left: 2rem; top: 48.8rem; }
 
-/* 8. planner room */
-.arena { height: 55.2rem; }
-.arena h2 { left: 2rem; top: .6rem; width: 32rem; }
-.arena .sm { left: 4.8rem; top: 49.4rem; }
-.walls { fill: none; stroke: var(--ink); stroke-width: 6.5; }
-.desk { fill: var(--trk); }
-.runs, .res { fill: none; stroke-width: 4; stroke-linejoin: round; }
-.ghost { stroke: var(--ink); }
-.runs { opacity: 0; }
-.rok { stroke: var(--good-line); }
-.rno, .xno { stroke: var(--bad-line); }
-.xno { stroke-width: 6; }
-.goal { fill: var(--ink); }
-.ab { font-size: 18px; font-weight: 900; text-anchor: middle; fill: var(--bg); }
+/* 8. memory */
+.mem { height: 77rem; }
+.mem h2 { left: 2rem; top: .6rem; width: 32rem; }
+.case { fill: var(--trk); stroke: var(--ink); stroke-width: 5; }
+.fill { fill: var(--red); }
+.more { fill: none; stroke: var(--bad-line); stroke-width: 3; }
+.ph2 .fill { fill: var(--green); }
+.caps { left: 0; top: 0; }
+.caps li { position: absolute; top: 13.2rem; width: 14rem; font-size: var(--s); line-height: 1.25; }
+.caps li:nth-child(1) { left: 4.2rem; } .caps li:nth-child(2) { left: 20rem; }
+.caps b { display: block; font-size: var(--m); }
+.mem .sm { left: 4.8rem; top: 49.6rem; width: 31rem; }
+.radar { left: 4.8rem; top: 56rem; width: 31rem; }
 
 /* 9. your move */
 .end { height: 35rem; color: var(--k); }
@@ -244,10 +243,11 @@ html.ready .odd:not(.told) u { text-decoration: none; font-weight: inherit; }
 .hit.again { animation: hit .5s both; } .h1.hit.again { animation: thru .5s cubic-bezier(.3, 0, .4, 1) both; } .att .again { animation: on .15s .4s linear both; }
 @keyframes hit { from { transform: translate(var(--hx), 0); animation-timing-function: cubic-bezier(.6, 0, 1, .6); } 55% { transform: none; } 72% { transform: translate(-9px, 0); } to { transform: none; } }
 @keyframes thru { from { transform: translate(var(--hx), 0); } }
-:is(.armed, .play) .runs { animation: spread 2.4s .4s linear both, off .3s 2.9s linear forwards; }
-@keyframes spread { from { clip-path: circle(0 at 86.6% 29.4%); opacity: 1; } to { clip-path: circle(110% at 86.6% 29.4%); opacity: 1; } }
-:is(.armed, .play) .res { animation: on .3s 2.8s linear both; }
-.arena:is(.armed, .play) .ln .late { animation-delay: 3.3s; }
+:is(.armed, .play) .ph1 .fill { animation: up 1.2s .4s linear both; }
+:is(.armed, .play) .ph1 .more { animation: up .9s 1.6s linear both; }
+:is(.armed, .play) .ph2 .fill { animation: up .4s 2.7s linear both; }
+@keyframes up { from { clip-path: inset(100% -3px -3px) stroke-box; } to { clip-path: inset(-3px) stroke-box; } }
+.mem:is(.armed, .play) .ln .late { animation-delay: .1s; }
 .ok { transform-box: fill-box; transform-origin: 50% 50%; }
 .farm:is(.armed, .play) .f { animation: rt .5s .35s linear both; }
 .job { --jx: -60px; }
@@ -349,9 +349,12 @@ html.ready .odd:not(.told) u { text-decoration: none; font-weight: inherit; }
   .farm .go { left: 8rem; top: 39.6rem; }
   .job { --jx: -90px; }
 
-  .arena { height: 40.8rem; }
-  .arena h2 { left: 13rem; top: 16.8rem; width: 60rem; }
-  .arena .sm { left: 13rem; top: 32.6rem; }
+  .mem { height: 50rem; }
+  .mem h2 { left: 13rem; top: 4rem; width: 56rem; }
+  .caps li { top: 4rem; width: 25.6rem; }
+  .caps li:nth-child(1) { left: 81.4rem; } .caps li:nth-child(2) { left: 107.4rem; }
+  .mem .sm { left: 81.4rem; top: 43rem; width: 48rem; }
+  .radar { left: 13rem; top: 23.4rem; width: 58rem; }
 
   .end { height: 27rem; }
   .end h2 { left: 15rem; top: 3.4rem; }

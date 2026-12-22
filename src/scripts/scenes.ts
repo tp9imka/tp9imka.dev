@@ -8,6 +8,7 @@ function rest(el: HTMLElement) {
 }
 function play(el: HTMLElement) {
   rest(el);
+  el.querySelectorAll('.again').forEach((x) => x.classList.remove('again'));
   void el.offsetWidth;
   el.classList.add('play');
   timers.set(el, window.setTimeout(() => rest(el), Number(el.dataset.scene)));
@@ -20,9 +21,10 @@ export function initScenes(): void {
     for (const e of entries) {
       const el = e.target as HTMLElement;
       if (!e.isIntersecting) { if (el.classList.contains('play')) rest(el); }
-      else if (e.intersectionRatio >= 0.4 && el.classList.contains('armed')) play(el);
+      else if (e.intersectionRatio >= Math.min(0.4, (0.6 * innerHeight) / el.offsetHeight) && el.classList.contains('armed')) play(el);
     }
-  }, { threshold: [0, 0.4] });
+  }, { threshold: [0, 0.1, 0.2, 0.3, 0.4] });
+  addEventListener('beforeprint', () => document.querySelectorAll<HTMLElement>('[data-scene]').forEach(rest));
   const mouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
   document.querySelectorAll<HTMLElement>('[data-scene]').forEach((el) => {
     if (el.getBoundingClientRect().top > innerHeight * 0.6) { el.classList.add('armed'); seen.observe(el); }

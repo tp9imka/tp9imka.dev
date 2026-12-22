@@ -59,6 +59,7 @@ function initHear(): void {
     box.classList.remove('playing');
     btn.textContent = text;
   };
+  addEventListener('pagehide', () => { if (on) stop(); });
   btn.addEventListener('click', async () => {
     if (on) { stop(); return; }
     on = true;

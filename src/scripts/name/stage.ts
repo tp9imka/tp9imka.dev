@@ -111,27 +111,31 @@ export function initName(): void {
     go();
   }
   function hit(ids: LetterId[]) {
+    const before = crew.version;
     act(() => knock(crew, ids, Math.random));
+    if (crew.version === before) return;
     broken++;
     if (count) count.textContent = `You broke my name ${broken === 1 ? 'once' : broken === 2 ? 'twice' : `${broken} times`}. The checks held.`;
   }
 
   for (const [id, el] of letters) {
     el.disabled = false;
-    let from: { x: number; at: number } | null = null;
-    let moved = false;
+    let from: { x: number; y: number; at: number } | null = null;
+    let moved = false; // dragged, or let go somewhere else: not a tap
     el.addEventListener('pointerdown', (e) => {
       if (e.button) return;
       moved = false;
-      from = { x: e.clientX, at: crew.letters[id].x };
+      from = { x: e.clientX, y: e.clientY, at: crew.letters[id].x };
+      el.setPointerCapture(e.pointerId);
     });
     el.addEventListener('pointermove', (e) => {
       if (!from) return;
+      if (!e.buttons) { up(); return; }
       const dx = e.clientX - from.x;
-      if (!moved) {
+      if (crew.letters[id].mode !== 'held') {
+        if (Math.hypot(dx, e.clientY - from.y) > 12) moved = true;
         if (Math.abs(dx) < 7 || crew.letters[id].mode === 'down') return;
         moved = true;
-        el.setPointerCapture(e.pointerId);
         act(() => grab(crew, id));
         from.at = crew.letters[id].x;
       }
@@ -139,7 +143,7 @@ export function initName(): void {
       draw();
     });
     const up = () => {
-      if (from && moved) act(() => drop(crew, id));
+      if (from && crew.letters[id].mode === 'held') act(() => drop(crew, id));
       from = null;
     };
     el.addEventListener('pointerup', up);
@@ -157,6 +161,8 @@ export function initName(): void {
   pub.addEventListener('click', () => act(() => { if (publish(crew)) published = performance.now(); }));
   // the second click of a double click lands here, because the button moves into its place
   brk.addEventListener('click', () => { if (performance.now() - published > 700) hit(['I', 'V', 'A', 'N']); });
+
+  brk.addEventListener('keydown', (e) => { if (e.repeat) e.preventDefault(); }); // a held Enter key publishes, no more
 
   measure();
   new ResizeObserver(() => { measure(); draw(); }).observe(stage);

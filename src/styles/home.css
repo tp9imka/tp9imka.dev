@@ -362,3 +362,9 @@ html.ready .odd:not(.told) u { text-decoration: none; font-weight: inherit; }
   .end li:first-child { flex-basis: auto; }
   .end li a { min-height: max(44px, 4.8rem); }
 }
+
+@media print {
+  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .live .letter { left: calc(var(--home) * var(--c)); transform: none !important; }
+  .bot { display: none; }
+}

@@ -28,5 +28,13 @@ export function initThemeToggle(): void {
     try { localStorage.setItem(THEME_KEY, t); } catch { /* storage blocked: theme lasts this visit */ }
     sync();
   });
+  // the browser's Back button can bring an old copy of the page: follow the saved choice
+  addEventListener('pageshow', (e) => {
+    if (!e.persisted) return;
+    let store: Storage | null = null;
+    try { store = localStorage; } catch { /* storage blocked */ }
+    document.documentElement.dataset.theme = readTheme(store);
+    sync();
+  });
   sync();
 }

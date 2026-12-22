@@ -117,7 +117,26 @@ function phone(x: number, floor: number, p: number, cls: string, full: number, h
     + `<path class="fill" d="${cells(0, full, s)}"/>${hollow > full ? `<path class="more" d="${cells(full, hollow, s - 4)}"/>` : ''}</g>`;
 }
 const phones = (x1: number, x2: number, floor: number, p: number) => phone(x1, floor, p, 'ph1', memory.before, memory.later) + phone(x2, floor, p, 'ph2', memory.after);
-export const memoryDesktop = () => svg('d ln', '0 0 1440 500',
-  line('M1364-1V358a44 44 0 0 1-44 44H1290', 'dn') + line('M1291 402H120a44 44 0 0 0-44 44V501', 'lt late') + phones(812, 1072, 388, 23));
-export const memoryPhone = () => svg('p ln', '0 0 390 770',
-  line('M363.5-1V446a28 28 0 0 1-28 28H330', 'dn') + line('M331 474H54.5a28 28 0 0 0-28 28V771', 'lt late') + phones(42, 200, 459, 19));
+export const memoryDesktop = () => svg('d ln', '0 0 1440 450',
+  line('M1364-1V358a44 44 0 0 1-44 44H1290', 'dn') + line('M1291 402H120a44 44 0 0 0-44 44V451', 'lt late') + phones(812, 1072, 388, 23));
+export const memoryPhone = () => svg('p ln', '0 0 390 580',
+  line('M363.5-1V446a28 28 0 0 1-28 28H330', 'dn') + line('M331 474H54.5a28 28 0 0 0-28 28V581', 'lt late') + phones(42, 200, 459, 19));
+
+/* ---------- radar: the line loops once, a beam goes round inside and finds three kinds of trouble ---------- */
+/** x, y are parts of the radius; u is the size of one square. The beam starts at nine o'clock and turns clockwise. */
+function radar(lane: number, cy: number, r: number, u: number, end: number) {
+  const at = (deg: number) => `${n(r * Math.cos((deg * Math.PI) / 180))} ${n(r * Math.sin((deg * Math.PI) / 180))}`;
+  const beam = [0.9, 0.62, 0.4, 0.22, 0.1].map((o, k) => `<path opacity="${o}" d="M0 0L${at(180 - 13 * k)}A${r} ${r} 0 0 0 ${at(167 - 13 * k)}z"/>`).join('');
+  const blip = (k: number, x: number, y: number, name: string, body: string) =>
+    `<g class="blip p${k}" transform="translate(${n(x * r)} ${n(y * r)})"><circle class="ping" r="${n(u * 2.6)}"/>${body}<text class="tag" y="${n(u * 3.7)}">${name}</text></g>`;
+  const p = u * 1.2, bar = (x: number, y: number, w: number, h: number, cls: string) => `<rect class="${cls}" x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}"/>`;
+  const leak = range(4).map((c) => `<path class="bad g${c}" d="${range(c + 1).map((k) => sq(c * p - 2 * p + (p - u) / 2, 1.9 * u - u - k * p, u)).join('')}"/>`).join('');
+  const slow = bar(-2.6 * u, -0.9 * u, 1.3 * u, u, 'fine') + bar(-2.6 * u, 0.9 * u, 5.2 * u, u, 'bad long');
+  const freeze = bar(-1.3 * u, -1.2 * u, u, 3.1 * u, 'bad') + bar(0.3 * u, -1.2 * u, u, 3.1 * u, 'bad');
+  return `<g transform="translate(${n(lane + r)} ${cy})"><circle class="disc" r="${r}"/>`
+    + `<path class="ring" d="M${-r} 0H${r}M0 ${-r}V${r}"/><circle class="ring" r="${n(r * 0.68)}"/><circle class="ring" r="${n(r * 0.34)}"/><g class="beam">${beam}</g>`
+    + blip(1, -0.41, -0.47, 'Memory leak', leak) + blip(2, 0.44, -0.47, 'Slow code', slow) + blip(3, 0.42, 0.3, 'Freeze', freeze) + '</g>'
+    + `<path class="l loop" pathLength="1" d="M${lane}-1V${cy}a${r} ${r} 0 0 0 ${2 * r} 0a${r} ${r} 0 0 0 ${-2 * r} 0V${end + 1}"/>`;
+}
+export const radarDesktop = () => svg('d ln', '0 0 1440 500', radar(76, 238, 205, 20, 500));
+export const radarPhone = () => svg('p ln', '0 0 390 700', radar(26.5, 268, 168.5, 16, 700));

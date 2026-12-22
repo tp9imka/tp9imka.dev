@@ -187,7 +187,7 @@ html.ready .odd:not(.told) u { text-decoration: none; font-weight: inherit; }
 .farm .go { left: 2rem; top: 48.8rem; }
 
 /* 8. memory */
-.mem { height: 77rem; }
+.mem { height: 58rem; }
 .mem h2 { left: 2rem; top: .6rem; width: 32rem; }
 .case { fill: var(--trk); stroke: var(--ink); stroke-width: 5; }
 .fill { fill: var(--red); }
@@ -198,9 +198,23 @@ html.ready .odd:not(.told) u { text-decoration: none; font-weight: inherit; }
 .caps li:nth-child(1) { left: 4.2rem; } .caps li:nth-child(2) { left: 20rem; }
 .caps b { display: block; font-size: var(--m); }
 .mem .sm { left: 4.8rem; top: 49.6rem; width: 31rem; }
-.radar { left: 4.8rem; top: 56rem; width: 31rem; }
 
-/* 9. your move */
+/* 9. radar */
+.scan { --s: .9s; height: 70rem; }
+.scan.replay { --s: 0s; }
+.scan h2 { left: 4.8rem; top: 0; width: 32rem; }
+.say { left: 4.8rem; top: 46.6rem; width: 32.4rem; }
+.scan .go { display: flex; flex-wrap: wrap; gap: 0 2.4rem; margin-top: .4rem; }
+.disc { fill: var(--trk); }
+.ring { fill: none; stroke: var(--lo); stroke-width: 2.5; }
+.beam { fill: var(--green); }
+.bad { fill: var(--red); }
+.fine { fill: var(--ink); }
+.ping { fill: none; stroke: var(--ink); stroke-width: 4; opacity: 0; transform-box: fill-box; transform-origin: 50% 50%; }
+.long { transform-box: fill-box; transform-origin: 0 50%; }
+.tag { font-size: 17px; font-weight: 800; text-anchor: middle; fill: var(--ink); stroke: var(--trk); stroke-width: 7; paint-order: stroke; stroke-linejoin: round; }
+
+/* 10. your move */
 .end { height: 35rem; color: var(--k); }
 .end::before { content: ""; position: absolute; inset: 0 var(--bl); background: var(--yellow); }
 .end h2 { left: 4.8rem; top: 3.4rem; }
@@ -248,6 +262,18 @@ html.ready .odd:not(.told) u { text-decoration: none; font-weight: inherit; }
 :is(.armed, .play) .ph2 .fill { animation: up .4s 2.7s linear both; }
 @keyframes up { from { clip-path: inset(100% -3px -3px) stroke-box; } to { clip-path: inset(-3px) stroke-box; } }
 .mem:is(.armed, .play) .ln .late { animation-delay: .1s; }
+:is(.armed, .play) .ln .loop { stroke-dasharray: 1; animation: loop 1s linear both; }
+@keyframes loop { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+:is(.armed, .play) .beam { animation: on .15s var(--s) linear both, spin 2.4s var(--s) linear both; }
+@keyframes spin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+.p1 { --at: .32s; } .p2 { --at: .89s; } .p3 { --at: 1.44s; } /* when the beam is there: angle / 360 x 2.4 s */
+:is(.armed, .play) .blip { animation: on .08s calc(var(--s) + var(--at)) linear both; }
+:is(.armed, .play) .ping { animation: ping .7s calc(var(--s) + var(--at)) cubic-bezier(.2, .6, .3, 1) both; }
+@keyframes ping { from { transform: scale(.3); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }
+:is(.armed, .play) .long { animation: long .9s calc(var(--s) + var(--at)) linear both; }
+@keyframes long { from { transform: scaleX(.12); } }
+.g1 { --g: .3s; } .g2 { --g: .6s; } .g3 { --g: .9s; }
+:is(.armed, .play) :is(.g1, .g2, .g3) { animation: on .08s calc(var(--s) + var(--at) + var(--g)) linear both; }
 .ok { transform-box: fill-box; transform-origin: 50% 50%; }
 .farm:is(.armed, .play) .f { animation: rt .5s .35s linear both; }
 .job { --jx: -60px; }
@@ -349,12 +375,16 @@ html.ready .odd:not(.told) u { text-decoration: none; font-weight: inherit; }
   .farm .go { left: 8rem; top: 39.6rem; }
   .job { --jx: -90px; }
 
-  .mem { height: 50rem; }
+  .mem { height: 45rem; }
   .mem h2 { left: 13rem; top: 4rem; width: 56rem; }
   .caps li { top: 4rem; width: 25.6rem; }
   .caps li:nth-child(1) { left: 81.4rem; } .caps li:nth-child(2) { left: 107.4rem; }
-  .mem .sm { left: 81.4rem; top: 43rem; width: 48rem; }
-  .radar { left: 13rem; top: 23.4rem; width: 58rem; }
+  .mem .sm { left: 13rem; top: 19.4rem; width: 46rem; }
+  .scan { height: 50rem; }
+  .scan h2 { left: 58rem; top: 12.6rem; width: 72rem; }
+  .say { left: 58rem; top: 18.6rem; width: 70rem; text-wrap: pretty; }
+  .scan .go { gap: 0 4rem; margin-top: 1rem; }
+  .tag { font-size: 22px; }
 
   .end { height: 27rem; }
   .end h2 { left: 15rem; top: 3.4rem; }

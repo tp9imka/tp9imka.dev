@@ -1,10 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
+import '../styles/inner.css';
 ---
-<Base title="Merge refused - Ivan Antsimonau" description="This page has no receipt.">
-  <section class="wrap" style="padding-block: 96px; display:flex; flex-direction:column; gap:20px;">
-    <p class="eyebrow">404</p>
-    <h1 class="h2">Merge refused: this page has no receipt.</h1>
-    <p class="lede">Nothing lives at this address. <a href="/">Back to the crew board =></a></p>
-  </section>
+<Base title="Refused - Ivan Antsimonau" description="Nothing lives at this address." home>
+  <main id="main" class="inner lost">
+    <h1>Refused.</h1>
+    <p class="lead">Nothing lives at this address.</p>
+    <p><a class="btn" href="/">Go to the start</a></p>
+  </main>
 </Base>

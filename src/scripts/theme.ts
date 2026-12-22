@@ -20,7 +20,7 @@ export function initThemeToggle(): void {
   const sync = () => {
     const t = (document.documentElement.dataset.theme as Theme) || 'dark';
     btn.setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-    btn.textContent = t === 'dark' ? 'light' : 'dark';
+    btn.textContent = t === 'dark' ? 'Light' : 'Dark';
   };
   btn.addEventListener('click', () => {
     const t = nextTheme((document.documentElement.dataset.theme as Theme) || 'dark');

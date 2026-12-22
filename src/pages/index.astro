@@ -1,19 +1,40 @@
 ---
 import Base from '../layouts/Base.astro';
-import Hero from '../components/Hero.astro';
-import Proof from '../components/Proof.astro';
-import Refusals from '../components/Refusals.astro';
-import Pipeline from '../components/Pipeline.astro';
-import Arcade from '../components/Arcade.astro';
-import Leak from '../components/Leak.astro';
-import Close from '../components/Close.astro';
+import Name from '../components/home/Name.astro';
+import Speech from '../components/home/Speech.astro';
+import Tries from '../components/home/Tries.astro';
+import Decisions from '../components/home/Decisions.astro';
+import Agents from '../components/home/Agents.astro';
+import End from '../components/home/End.astro';
+import '../styles/home.css';
+
+const description = 'I run crews of AI agents that write, review and test code. I build the checks that decide what gets merged. I also train small models.';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  mainEntity: {
+    '@type': 'Person',
+    name: 'Ivan Antsimonau',
+    alternateName: 'tp9imka',
+    url: 'https://tp9imka.dev/',
+    jobTitle: 'Principal engineer, agentic engineering',
+    address: { '@type': 'PostalAddress', addressLocality: 'Abu Dhabi', addressCountry: 'AE' },
+    knowsAbout: ['AI agents', 'Agent orchestration', 'Software delivery', 'Speech recognition', 'Rust', 'Go', 'TypeScript', 'Kotlin', 'Flutter'],
+    sameAs: ['https://www.linkedin.com/in/tp9imka', 'https://github.com/tp9imka', 'https://pub.dev/publishers/tp9imka.dev/packages'],
+  },
+};
 ---
-<Base title="Ivan Antsimonau - principal engineer, agentic engineering" description="Agent infrastructure: crews of AI agents that ship on their own, and the gates that decide what gets merged.">
-  <Hero />
-  <Proof />
-  <Refusals />
-  <Pipeline />
-  <Arcade />
-  <Leak />
-  <Close />
+<Base title="Ivan Antsimonau - principal engineer, agentic engineering" description={description} jsonLd={jsonLd} home>
+  <main id="main">
+    <Name />
+    <Speech />
+    <Tries />
+    <Decisions />
+    <Agents />
+    <End />
+  </main>
+  <script>
+    import { initScenes } from '../scripts/scenes';
+    initScenes();
+  </script>
 </Base>

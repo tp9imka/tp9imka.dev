@@ -1,51 +1,33 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import Flow from '../../components/Flow.astro';
-import InjectionDemo from '../../components/InjectionDemo.astro';
-import WallOfNo from '../../components/WallOfNo.astro';
+import '../../styles/inner.css';
 
 export async function getStaticPaths() {
-  const systems = await getCollection('systems', (s) => s.data.published);
-  return systems.map((s) => ({ params: { slug: s.id }, props: { entry: s } }));
+  const systems = (await getCollection('systems', (s) => s.data.published)).sort((a, b) => a.data.order - b.data.order);
+  return systems.map((entry, i) => ({ params: { slug: entry.id }, props: { entry, next: systems[(i + 1) % systems.length] } }));
 }
 
-const DARE: Record<string, string> = {
-  'delivery-crew': 'Go on. Break CI.',
-  'qa-fix-loop': 'Go on. Ship it stale.',
-  'decision-automation': 'Go on. Ask me.',
-  'agent-security': 'Go on. Read my inbox.',
-  'portable-harness': 'Go on. Change the rules.',
-};
-const FLOWS: Record<string, { label: string; gate?: boolean }[]> = {
-  'delivery-crew': [{ label: 'sweep / 10 min, no LLM' }, { label: 'SHA moved?', gate: true }, { label: 'wake one role' }, { label: 'implement / review / QA' }, { label: 'red 3 heads?', gate: true }, { label: 'driver parks or merges' }],
-  'qa-fix-loop': [{ label: 'bug report' }, { label: 'fingerprint, dedupe' }, { label: 'fix' }, { label: 'review' }, { label: 'QA verdict @SHA' }, { label: 'receipt matches head?', gate: true }, { label: 'merge' }],
-  'decision-automation': [{ label: 'agent question' }, { label: 'inside scope?', gate: true }, { label: 'driver rules, posts undo' }, { label: 'rulings log' }, { label: 'scope change => wake Ivan' }],
-  'agent-security': [{ label: 'message in' }, { label: 'text is data' }, { label: 'tool call' }, { label: 'allowlist hook', gate: true }, { label: 'audit log' }, { label: 'send only 1-1', gate: true }],
-  'portable-harness': [{ label: 'one git repo' }, { label: 'AGENTS.md + shims' }, { label: '6 runtimes' }, { label: 'per-machine memory' }, { label: 'watermarked fold' }, { label: 'shared wiki' }],
+// `no` marks a stop where the line ends if the answer is wrong.
+const STEPS: Record<string, { text: string; no?: string }[]> = {
+  'delivery-crew': [{ text: 'Plain code looks at the open pull requests' }, { text: 'Is there a new version?', no: 'If not, nobody wakes up' }, { text: 'One agent wakes up: it writes, reviews or tests' }, { text: 'Did three versions fail?', no: 'The lead agent steps in' }, { text: 'A person approves' }],
+  'qa-fix-loop': [{ text: 'A bug report' }, { text: 'Is this bug already open?', no: 'Then the two become one' }, { text: 'One agent fixes it, another one reviews it' }, { text: 'A test for this exact version' }, { text: 'Is there a newer commit?', no: 'Then the pass is cancelled' }, { text: 'Merge' }],
+  'decision-automation': [{ text: 'An agent has a question' }, { text: 'Does the answer change the scope?', no: 'Then I decide' }, { text: 'The proxy agent decides' }, { text: 'The answer goes to the log' }, { text: 'I can reverse it' }],
+  'agent-security': [{ text: 'A message comes in. Its text is data, never an order' }, { text: 'The agent asks for a tool' }, { text: 'Is the tool on the list?', no: 'If not, denied' }, { text: 'Is it a one-to-one chat?', no: 'If not, it can\'t send on its own' }, { text: 'Every decision is logged' }],
+  'portable-harness': [{ text: 'One git repository holds the rules' }, { text: 'A thin adapter for each of six tools' }, { text: 'Each machine keeps its own notes' }, { text: 'A scan folds the useful ones into a shared wiki' }],
 };
 
-const { entry } = Astro.props;
+const { entry, next } = Astro.props;
 const { Content } = await render(entry);
 ---
 <Base title={`${entry.data.title} - Ivan Antsimonau`} description={entry.data.summary}>
-  <article class="wrap sys-page">
-    <a class="back mono" href="/#systems">&lt;= all systems</a>
-    <div class="fig"><span>{entry.data.title}</span><span class="tag">{entry.data.tag}</span></div>
-    <h1 class="dare sys-dare">{DARE[entry.id] ?? entry.data.title}</h1>
-    <p class="cap1">{entry.data.summary}</p>
-    {entry.id === 'agent-security' ? <InjectionDemo /> : <Flow steps={FLOWS[entry.id] ?? []} />}
+  <main id="main" class="inner">
+    <h1>{entry.data.title}</h1>
+    <p class="lead">{entry.data.summary}</p>
+    <ol class="steps">
+      {STEPS[entry.id].map((s) => <li class={s.no ? 'ask' : ''}><b>{s.text}</b>{s.no && <span>{s.no}</span>}</li>)}
+    </ol>
     <div class="prose"><Content /></div>
-  </article>
-  {entry.id === 'agent-security' && <WallOfNo />}
+    <p class="go onward"><a href={`/systems/${next.id}/`}>Next: {next.data.title}</a> <a href="/">Back to the start</a></p>
+  </main>
 </Base>
-<style>
-  .sys-page { padding-block: 40px 72px; max-width: 980px; display: flex; flex-direction: column; gap: 14px; }
-  .back { font-size: 0.8rem; color: var(--muted); text-decoration: none; }
-  .sys-dare { font-size: clamp(3rem, 9vw, 7.5rem); }
-  .prose { max-width: 68ch; margin-top: 10px; }
-  .prose :global(h2) { font-family: var(--mono); font-size: .75rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin: 30px 0 8px; font-weight: 600; }
-  .prose :global(p), .prose :global(li) { color: var(--fg); font-size: 1.02rem; }
-  .prose :global(ul) { padding-left: 1.1em; display: flex; flex-direction: column; gap: 8px; margin: 0; }
-  .prose :global(em) { color: var(--faint); }
-</style>

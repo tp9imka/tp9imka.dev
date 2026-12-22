@@ -1,0 +1,28 @@
+---
+import { arenaDesktop, arenaPhone, farmDesktop, farmPhone, inboxDesktop, inboxPhone, planners, roomDefs } from '../../lib/draw';
+const attempts = [['Read a chat in its folder', 'Allowed'], ['Read a file outside it', 'Denied, logged'], ['Run a shell command', 'Denied, logged'], ['Post to a group', 'Denied, logged']];
+---
+<div class="row r2">
+  <section class="s inbox" data-scene="3400">
+    <Fragment set:html={inboxDesktop() + inboxPhone()} />
+    <h2><a href="/systems/agent-security/">Code decides</a> what this agent may do. Not the prompt.</h2>
+    <ul class="att" aria-label="Pick what the agent tries">
+      {attempts.map(([a, r], i) => <li class={`a${i + 1}`}><button type="button" data-try={i + 1}><b>{a}</b><span>{r}</span></button></li>)}
+    </ul>
+    <p class="demo2 sm">Demo. <span class="js-only">Press one to see it again.</span></p>
+    <p class="sr" id="inbox-live" role="status" aria-live="polite"></p>
+  </section>
+  <section class="s farm" data-scene="3600">
+    <Fragment set:html={farmDesktop() + farmPhone()} />
+    <h2>farmout. One coding agent hands work to others.</h2>
+    <p class="cmd"><code id="farmout-cmd"><span>farmout run auto</span> <span>--kind review</span> <span>--brief review.md</span></code><button type="button" class="js-only" data-copy="farmout run auto --kind review --brief review.md" data-copy-target="farmout-cmd">Copy</button></p>
+    <p class="go"><a href="https://github.com/tp9imka/farmout">Open source, on GitHub<span class="sr">: farmout</span></a></p>
+  </section>
+</div>
+<Fragment set:html={roomDefs} />
+<section class="s arena" data-scene="4200">
+  <Fragment set:html={arenaDesktop() + arenaPhone()} />
+  <h2>{planners.all} path planners, one room. {planners.reached}&nbsp;got&nbsp;there.</h2>
+  <p class="go"><a href="https://tp9imka.github.io/navigation-index/">Draw your own room</a></p>
+  <p class="sm">Simulated. Open source.</p>
+</section>

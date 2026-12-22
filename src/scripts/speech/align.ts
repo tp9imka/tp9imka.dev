@@ -6,7 +6,7 @@ const bare = (w: string) =>
     .replace(/[\u064B-\u0652\u0640]/g, '') // Arabic vowel marks and stretching
     .replace(/[أإآ]/g, 'ا')
     .replace(/ى/g, 'ي')
-    .replace(/[^\p{L}\p{N}']/gu, '');
+    .replace(/[^\p{L}\p{N}]/gu, '');
 
 export function markWords(spoken: string, written: string): Word[] {
   const a = spoken.split(/\s+/).map(bare).filter(Boolean);

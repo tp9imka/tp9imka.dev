@@ -2,26 +2,23 @@
 title: Agent security
 order: 4
 tag: security
-summary: Policy in code, not in the prompt. An allowlist hook on every tool call, message text treated as data, a merge guard that fails closed, and runtime protection that detects the act of hiding.
+summary: The rules live in code, not in the prompt. Every tool call passes an allowlist, message text is treated as data, and the merge guard refuses when it can't read the state.
 src: [sec-inbox, sec-merge-guard, sec-rasp, sec-persona]
 published: true
 ---
 
-## Constraint
+## The problem
 
-An inbox agent reads untrusted messages and can send. A prompt that says "be careful" is not a control.
+An inbox agent reads messages from anyone, and it can send. A prompt that says "be careful" is not a control.
 
-## What it refuses
+## What it blocks
 
-- Any tool not on the allowlist. A hook runs before every tool call, and every decision is logged.
-- Instructions inside a message. Message text is data.
-- Sending outside a 1-1 chat. Checked in two places in code.
-- A merge past an unreadable check. The guard fails closed.
+- Any tool that is not on the list. A hook runs before every tool call, and every decision is logged.
+- Reading outside its folder, and free shell commands. Both were tried in a live run, both were refused.
+- Orders hidden in a message. Message text is data.
+- Sending on its own outside a one-to-one chat. Checked in two places in code.
+- A merge when the checks can't be read. No answer counts as no.
 
-## Also
+## Related work
 
-An AI assistant inside encrypted groups joins as a visible member with its own key and read-only tools. Removing it revokes access cryptographically. On mobile, runtime protection detects the act of hiding, not the name of the hider.
-
-## What broke
-
-_Story pending._
+I designed an assistant that joins end-to-end encrypted groups as a visible member, with its own key and read-only tools. On mobile, runtime protection that looks for the act of hiding, not for the name of a tool.

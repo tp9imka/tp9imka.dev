@@ -15,7 +15,7 @@ external files, so the CSP keeps `script-src 'self'`. Fonts are self-hosted via
 ```
 src/
   components/   page sections (Hero, WallOfNo, ProductSim, ...)
-  content/      systems/*.md and notes/*.md (content collections)
+  content/      systems/*.md (content collection)
   data/         evidence.ts and gates.ts - every claim, keyed by a private source id
   scripts/      hero engine (pure) + DOM layers, product sim, injection demo
   styles/       tokens.css (dark default, light variant) and global.css
@@ -34,9 +34,10 @@ npm run build     # build to dist/ and run the leak check
 npm run preview   # serve dist/
 ```
 
-`scripts/leak-check.mjs` fails the build if a name from a local, gitignored
-`.banned-names` file appears in `src/` or `dist/`. Without the file it checks
-banned copy words only and prints a warning.
+`scripts/leak-check.mjs` fails the build if a private name appears in `src/`,
+`public/`, `dist/` or this file. The names come from a local, gitignored
+`.banned-names` file, or from the `BANNED_NAMES` secret on a build server. Without
+a list a local build stops; a build server warns and checks banned copy words only.
 
 ## Deploy
 

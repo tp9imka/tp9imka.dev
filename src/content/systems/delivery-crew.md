@@ -2,26 +2,26 @@
 title: The delivery crew
 order: 1
 tag: crew
-summary: Agents pick up work, implement, review, run QA and report across three model runtimes. A sweep with no model in it decides who wakes up and when.
-src: [crew-roster, crew-sweep, crew-57-86]
+summary: A crew of AI agents writes, reviews and tests code. A person approves. Plain code, not a model, decides which agent wakes up and when.
+src: [crew-roster, crew-sweep]
 published: true
 ---
 
-## Constraint
+## The problem
 
-One person's attention, three model runtimes, a forge that never stops changing.
+One person's attention, several agents, and a codebase that never stops changing.
 
-## What it refuses
+## What it blocks
 
-- Waking anyone when the commit did not move. A plain-code sweep runs every 10 minutes and tracks the reviewed SHA.
-- A second wake for the same head. Red CI wakes the implementer once.
-- A fourth retry. The same check red on 3 heads goes to the driver, who parks or re-plans.
+- Waking an agent when nothing changed. Plain code looks at the open pull requests and remembers which version was already reviewed.
+- Waking the same agent twice for the same version.
+- Endless retries. After three failing versions of the same change, the lead agent decides if it is stuck.
+- A merge without a person. Agents do the work, a human approves it.
 
-## Outcome
+## What I learned
 
-57 of 86 issues closed by the driver under a delivery-speed bar. Time per ticket and cost per PR: not measured yet.
+The scheduler makes no model calls. I spend models on judgement, not on checking whether something changed.
 
 ## What broke
 
-- Four shallow approvals landed on a PR that did not compile. Now nothing with a red or pending check gets approved, and 41 earlier approvals were dismissed.
-- Batching the reviewer hourly saved money and dropped 4 of 7 real misses. It went back to the 10-minute sweep with review lenses.
+Four quick approvals landed on a change that did not even compile. I dismissed all 41 open approvals the crew had given and changed the rule: a failing or unfinished check means no approval.

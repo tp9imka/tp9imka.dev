@@ -13,9 +13,4 @@ const systems = defineCollection({
   }),
 });
 
-const notes = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/notes' }),
-  schema: z.object({ title: z.string(), date: z.coerce.date(), summary: z.string() }),
-});
-
-export const collections = { systems, notes };
+export const collections = { systems };

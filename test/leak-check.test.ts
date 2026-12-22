@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { scanForBanned, loadBanned } from '../scripts/leak-check.mjs';
+import { scanForBanned, loadBanned, missingListIsFatal } from '../scripts/leak-check.mjs';
 
 describe('scanForBanned', () => {
   it('finds a banned word case-insensitively', () => {
@@ -19,5 +19,17 @@ describe('scanForBanned', () => {
 describe('loadBanned', () => {
   it('returns null when the list file is missing', () => {
     expect(loadBanned('/nonexistent/.banned-names')).toBeNull();
+  });
+  it('falls back to the BANNED_NAMES secret', () => {
+    expect(loadBanned('/nonexistent/.banned-names', { BANNED_NAMES: 'acme\n# note\n\nglobex' })).toEqual(['acme', 'globex']);
+  });
+});
+
+describe('missingListIsFatal', () => {
+  it('stops a local build', () => {
+    expect(missingListIsFatal({})).toBe(true);
+  });
+  it.each(['CI', 'WORKERS_CI'])('only warns when %s is set', (key) => {
+    expect(missingListIsFatal({ [key]: '1' })).toBe(false);
   });
 });

@@ -2,25 +2,20 @@
 title: Decision automation
 order: 3
 tag: decisions
-summary: A driver agent rules on product questions as my proxy, posts every ruling with an undo, and only scope changes reach me. Requirements are re-scored every night.
-src: [decide-proxy, decide-rescore]
+summary: A proxy agent answers product questions for me inside an agreed scope and logs every answer. Changes of scope always come to me.
+src: [decide-proxy, decide-log]
 published: true
 ---
 
-## Constraint
+## The problem
 
-Agents stall on questions. If every question reaches me, I am the bottleneck. If none do, the crew quietly changes the product.
+Agents stall on questions. If every question reaches me, I'm the bottleneck. If none do, the crew quietly changes the product.
 
-## What it refuses
+## What it blocks
 
-- Asking me inside scope. The driver rules, posts "Decided for Ivan: ... - undo", and logs it.
-- Deciding scope changes or new commitments to other teams. Those wake me.
-- More than 3 questions a night to the product owner. Requirements are re-scored nightly, with a hash per story to catch drift.
+- Asking me what is already decided. The proxy rules inside the scope and writes it down.
+- Deciding a change of scope, or a promise to another team. Those wake me.
 
 ## Outcome
 
-A decision trail I can audit and reverse. Rulings undone: not measured yet.
-
-## What broke
-
-_Story pending._
+From October to December 2026 the log holds 404 decisions by the proxy and 79 by me: product, delivery and process. I can read each one and reverse it. How many I reversed is not counted yet.

@@ -5,9 +5,9 @@
 export type Lang = 'en' | 'ar';
 export type Version = { hours: number; heard: string; error: Record<Lang, number>; text: Record<Lang, string> };
 
-export const spoken: Record<Lang, { audio: string; seconds: number; text: string }> = {
+export const spoken: Record<Lang, { audio?: string; seconds?: number; text: string }> = {
   en: { audio: '/speech/en.m4a', seconds: 8.34, text: "Accepted were Aristotle's views on all matters of science, including psychology." },
-  ar: { audio: '/speech/ar.m4a', seconds: 6.6, text: "وهي طريقة هامة للتمييز بين بعض الأفعال وأسماء الأشياء." },
+  ar: { text: "وهي طريقة هامة للتمييز بين بعض الأفعال وأسماء الأشياء." },
 };
 
 /** Loudness of the English recording, 0-100, evenly spaced over the whole clip. */

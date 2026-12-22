@@ -32,7 +32,7 @@ describe('speech versions', () => {
     const at = (h: number) => versions.find((v) => v.hours === h)!.heard;
     expect([at(8000), at(9000)]).toEqual(['aristotles', 'irish stattles']);
   });
-  it('has both audio clips', () => {
-    (['en', 'ar'] as const).forEach((lang) => expect(existsSync(`public${spoken[lang].audio}`)).toBe(true));
+  it('has the audio clip', () => {
+    expect(existsSync(`public${spoken.en.audio}`)).toBe(true);
   });
 });

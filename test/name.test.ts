@@ -25,7 +25,7 @@ describe('the opening', () => {
     const seen = new Set<string>();
     expect(misplaced(c.order)).toEqual(['I']);
     untilRest(c, 20, () => seen.add(verdict(c).why));
-    expect(seen).toContain('That says Vain.');
+    expect(seen).toContain('That says Vain, not Ivan.');
     expect(verdict(c).tone).toBe('wait');
     expect(word(c)).toBe('IVAN');
   });

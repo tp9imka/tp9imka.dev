@@ -5,6 +5,8 @@ import { markWords } from '../../scripts/speech/align';
 
 const RIGHT = 'aristotles';
 const isRight = (heard: string) => heard.replace(/'/g, '') === RIGHT;
+// how often a shown version loses the word the one before had right
+const lost = versions.filter((v, i) => i > 0 && isRight(versions[i - 1].heard) && !isRight(v.heard)).length;
 const NOTE: Record<number, string> = {
   2000: 'It has to start somewhere.',
   6000: 'Closer. Still not him.',
@@ -13,23 +15,23 @@ const NOTE: Record<number, string> = {
   11000: 'Still lost.',
   13000: 'Still lost.',
   16000: 'Still lost.',
-  20000: 'Right again, with the whole sentence.',
+  20000: 'This time the whole sentence is right.',
   25000: 'And lost again. This is why I check every version.',
   30000: 'Back. One small word is wrong: where.',
-  35000: 'Right. Twice in a row.',
-  40000: 'Three times in a row. Now I start to believe it.',
+  35000: 'The whole sentence again.',
+  40000: `On the way it had the word and lost it, ${lost === 2 ? 'twice' : `${lost} times`}. So I check every version.`,
 };
 const first = versions[0], last = versions[versions.length - 1];
-const START = 3; // the version the page rests on: 9,000 h
+const START = versions.length - 1; // the page rests on the last one, the strip shows the way there
 const levels = wave.slice(12, 72);
 const oddOne = [versions[8], versions[9]].map((v) => ({ hours: v.hours, words: markWords(spoken.ar.text, v.text.ar) }));
 ---
 <section class="speech s" aria-labelledby="speech-t" id="speech">
   <Fragment set:html={svg('d', '0 0 1440 560', line('M1364-1a45 45 0 0 1-44 45H120a44 44 0 0 0-44 44V344a44 44 0 0 0 44 44H138') + `<path class="v" d="${voice(levels, 146, 584, 388, 74)}"/><path class="v2" d="${voice(levels, 146, 584, 388, 74)}"/>` + line('M590 388H612'))} />
-  <Fragment set:html={svg('p', '0 0 390 376', line('M363.5-1V142a28 28 0 0 1-28 28H332') + `<path class="v" d="${voice(levels, 62, 328, 170, 36)}"/><path class="v2" d="${voice(levels, 62, 328, 170, 36)}"/>` + line('M58 170H54.5a28 28 0 0 0-28 28V377'))} />
+  <Fragment set:html={svg('p', '0 0 390 430', line('M363.5-1V142a28 28 0 0 1-28 28H332') + `<path class="v" d="${voice(levels, 62, 328, 170, 36)}"/><path class="v2" d="${voice(levels, 62, 328, 170, 36)}"/>` + line('M58 170H54.5a28 28 0 0 0-28 28V431'))} />
   <h2 id="speech-t">I taught a small model to listen. From&nbsp;zero, on one&nbsp;Mac.</h2>
   <p class="hear js-only"><button type="button" class="btn" id="hear" data-src={spoken.en.audio}>Hear the recording</button></p>
-  <p class="sm sum">26 million parameters, from random weights. Wrong words in 100, English {Math.round(first.error.en)} => {Math.round(last.error.en)}, Arabic {Math.round(first.error.ar)} => {Math.round(last.error.ar)}. Not&nbsp;finished.</p>
+  <p class="sum"><b>Wrong words in 100: <span class="nw">English {Math.round(first.error.en)} => {Math.round(last.error.en)},</span> <span class="nw">Arabic {Math.round(first.error.ar)} => {Math.round(last.error.ar)}.</span></b> <span class="sm">Scored offline on 1,075 public test sentences. 26 million parameters, an open-source design, trained from random weights. Not&nbsp;finished.</span></p>
   <div class="panel" id="panel" data-tone={isRight(versions[START].heard) ? 'yes' : 'no'}>
     <p class="asked">The speaker said: <b>Aristotle's.</b> My model wrote:</p>
     <ol class="answers" id="answers">
@@ -43,19 +45,20 @@ const oddOne = [versions[8], versions[9]].map((v) => ({ hours: v.hours, words: m
     </ol>
     <ul class="strip" id="strip" aria-hidden="true">{versions.map((v, i) => <li class={i <= START ? 'on' : ''} data-tone={isRight(v.heard) ? 'yes' : 'no'}></li>)}</ul>
     <p class="more js-only"><button type="button" class="btn" id="next">Next version</button></p>
-    <p class="saved">Saved answers from the real training, not a live model. One test sentence, picked because the change is easy to see. Audio: FLEURS, CC BY 4.0.</p>
+    <p class="saved">One box is one version, a full box is right. Real saved answers, 12 of about 40 versions, not a live model. I picked this sentence because the change is easy to see. Hours count repeats. Audio: <a href="https://huggingface.co/datasets/google/fleurs">FLEURS</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, converted to m4a.</p>
     <p class="sr" id="speech-live" role="status" aria-live="polite"></p>
   </div>
 </section>
 <section class="odd s" aria-labelledby="odd-t">
-  <Fragment set:html={svg('d', '0 0 1440 310', line('M1364-1V311'))} />
-  <Fragment set:html={svg('p', '0 0 390 470', line('M363.5-1V471'))} />
-  <h2 id="odd-t">It writes Arabic too. One of these has a wrong word.</h2>
+  <Fragment set:html={svg('d', '0 0 1440 340', line('M1364-1V341'))} />
+  <Fragment set:html={svg('p', '0 0 390 490', line('M363.5-1V491'))} />
+  <h2 id="odd-t">Reading code written by AI feels like this.</h2>
+  <p class="both">My model wrote both lines. One has a wrong word.</p>
   <ul class="lines" id="odd" lang="ar" dir="rtl">
     {oddOne.map((v) => <li><button type="button" data-ok={String(v.words.every((w) => w.ok))}>{v.words.map((w) => w.ok ? w.text + ' ' : <><u>{w.text}</u>{' '}</>)}</button></li>)}
   </ul>
   <p class="sm tell" id="odd-tell" role="status">The top one, from 25,000 hours. It wrote "during things". The speaker said "names of things".</p>
-  <p class="punch">Reading code written by AI feels like this. So I don't trust my eyes. I&nbsp;build the check.</p>
+  <p class="punch">So I don't trust my eyes. I&nbsp;build the check.</p>
 </section>
 <script>
   import { initSpeech } from '../../scripts/speech/speech';

@@ -28,7 +28,7 @@ const MID = ROWS / 2;
 const SPEED = 62;
 const TEST_S = 0.55;
 const READ_S = 0.75;
-const WRONG_S = 1.2;
+const WRONG_S = 2;
 const SHOUT_S = 1.5;
 const FALL_S = 0.62;
 const AVOID = 'INVA'; // a bad word in Russian
@@ -136,7 +136,7 @@ export function publish(c: Crew): boolean {
   if (c.yes === c.version) return true;
   if (c.order.length < TARGET.length || c.fixing) shout(c, 'It is still in pieces.');
   else if (c.tested !== c.version) shout(c, 'Nobody has tested this version.');
-  else if (c.wrong === c.version) shout(c, `That says ${nice(word(c))}.`);
+  else if (c.wrong === c.version) shout(c, `That says ${nice(word(c))}, not Ivan.`);
   else if (c.read !== c.version) shout(c, 'The tests passed, but nobody has read it.');
   else { c.yes = c.version; c.shout = null; return true; }
   return false;
@@ -147,7 +147,7 @@ export function verdict(c: Crew): Verdict {
   if (c.yes === c.version) return { tone: 'yes', head: 'Published.', why: 'Every check matches this version.' };
   if (c.read === c.version) return { tone: 'wait', head: 'Your move.', why: 'It says Ivan. No agent may approve it. You can.' };
   if (c.fixing) return { tone: 'work', head: 'Fixing.', why: 'The agents try again.' };
-  if (c.wrong === c.version) return { tone: 'no', head: 'Refused.', why: `That says ${nice(word(c))}.` };
+  if (c.wrong === c.version) return { tone: 'no', head: 'Refused.', why: `That says ${nice(word(c))}, not Ivan.` };
   if (c.order.length < TARGET.length) return { tone: 'work', head: 'In pieces.', why: 'The agents put it back together.' };
   if (c.tested === c.version) return { tone: 'work', head: 'Tests pass.', why: 'Four letters, standing straight. Now somebody has to read it.' };
   return { tone: 'work', head: 'Testing.', why: 'Four letters? Standing straight?' };

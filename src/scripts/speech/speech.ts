@@ -29,13 +29,13 @@ function initVersions(): void {
   });
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
   if (panel.getBoundingClientRect().top < innerHeight * 0.8) return;
-  // once, when it comes into view: wrong, right, wrong again
-  const rest = at;
-  show(rest - 2);
+  // once, when it comes into view: wrong, right, wrong again, then the last one
+  const story = [1, 2, 3, at];
+  show(story[0]);
   const seen = new IntersectionObserver(([e]) => {
     if (!e.isIntersecting) return;
     seen.disconnect();
-    if (at === rest - 2) timers = [window.setTimeout(() => show(rest - 1), 1100), window.setTimeout(() => show(rest), 2900)];
+    if (at === story[0]) timers = [900, 2200, 4400].map((ms, i) => window.setTimeout(() => show(story[i + 1]), ms));
   }, { threshold: 0.45 });
   seen.observe(panel);
 }
@@ -53,12 +53,16 @@ function initHear(): void {
       audio.addEventListener('playing', () => {
         box.style.setProperty('--long', `${audio!.duration || 9}s`);
         box.classList.add('playing');
-        btn.textContent = 'Stop';
       });
       audio.addEventListener('ended', stop);
       audio.addEventListener('error', () => { stop(); btn.textContent = 'The recording did not load'; });
     }
-    if (audio.paused) { audio.currentTime = 0; audio.play().catch(stop); } else { audio.pause(); stop(); }
+    if (audio.paused) {
+      btn.style.minWidth = `${btn.offsetWidth}px`; // the button stays under the thumb
+      btn.textContent = 'Stop';
+      audio.currentTime = 0;
+      audio.play().catch(stop);
+    } else { audio.pause(); stop(); }
   });
 }
 

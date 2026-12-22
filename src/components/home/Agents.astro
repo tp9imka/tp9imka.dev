@@ -5,7 +5,7 @@ const attempts = [['Read a chat in its folder', 'Allowed'], ['Read a file outsid
 <div class="row r2">
   <section class="s inbox" data-scene="3400">
     <Fragment set:html={inboxDesktop() + inboxPhone()} />
-    <h2><a href="/systems/agent-security/">Code decides</a> what this agent may do. Not the prompt.</h2>
+    <h2>My inbox agent. <a href="/systems/agent-security/">Code decides</a> what it may do, not the prompt.</h2>
     <ul class="att" aria-label="Pick what the agent tries">
       {attempts.map(([a, r], i) => <li class={`a${i + 1}`}><button type="button" data-try={i + 1}><b>{a}</b><span>{r}</span></button></li>)}
     </ul>
@@ -14,7 +14,7 @@ const attempts = [['Read a chat in its folder', 'Allowed'], ['Read a file outsid
   </section>
   <section class="s farm" data-scene="3600">
     <Fragment set:html={farmDesktop() + farmPhone()} />
-    <h2>farmout. One coding agent hands work to others.</h2>
+    <h2>I wrote farmout. One coding agent hands work to others.</h2>
     <p class="cmd"><code id="farmout-cmd"><span>farmout run auto</span> <span>--kind review</span> <span>--brief review.md</span></code><button type="button" class="js-only" data-copy="farmout run auto --kind review --brief review.md" data-copy-target="farmout-cmd">Copy</button></p>
     <p class="go"><a href="https://github.com/tp9imka/farmout">Open source, on GitHub<span class="sr">: farmout</span></a></p>
   </section>
@@ -22,7 +22,6 @@ const attempts = [['Read a chat in its folder', 'Allowed'], ['Read a file outsid
 <Fragment set:html={roomDefs} />
 <section class="s arena" data-scene="4200">
   <Fragment set:html={arenaDesktop() + arenaPhone()} />
-  <h2>{planners.all} path planners, one room. {planners.reached}&nbsp;got&nbsp;there.</h2>
-  <p class="go"><a href="https://tp9imka.github.io/navigation-index/">Draw your own room</a></p>
-  <p class="sm">Simulated. Open source.</p>
+  <h2>{planners.all} path planners go from A to B. {planners.reached}&nbsp;got&nbsp;there.</h2>
+  <p class="sm">A simulated run from my open-source research project.</p>
 </section>

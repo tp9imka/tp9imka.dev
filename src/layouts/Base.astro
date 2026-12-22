@@ -46,6 +46,7 @@ const image = new URL('/og.png', Astro.site).toString();
     <script>
       import { initThemeToggle } from '../scripts/theme';
       import { initCopyButtons } from '../scripts/copy';
+      document.documentElement.classList.add('ready');
       initThemeToggle();
       initCopyButtons();
     </script>

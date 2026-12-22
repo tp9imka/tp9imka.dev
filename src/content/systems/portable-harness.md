@@ -22,4 +22,4 @@ Six tools, one rule set. A new laptop is a conversation, not a weekend.
 
 ## What broke
 
-Checking a long command every 30 seconds used 7.03M input tokens in 33 checks, most of them cached. Now a long command wakes the agent once, when it ends.
+Checking a long command every 30 seconds used 7.03M input tokens in 33 checks, almost all of them cached. Now a long command wakes the agent once, when it ends.

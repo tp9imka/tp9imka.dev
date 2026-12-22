@@ -19,4 +19,4 @@ A test result for old code is worse than no result, because it looks like proof.
 
 ## What broke
 
-A pass from an earlier version used to sit next to new code and look current. Tying the verdict to the commit removed that whole kind of mistake.
+A pass from an earlier version used to sit next to new code and look current. Now the verdict names its commit, so an old pass can't count for new code.

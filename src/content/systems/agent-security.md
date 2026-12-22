@@ -18,7 +18,3 @@ An inbox agent reads messages from anyone, and it can send. A prompt that says "
 - Orders hidden in a message. Message text is data.
 - Sending on its own outside a one-to-one chat. Checked in two places in code.
 - A merge when the checks can't be read. No answer counts as no.
-
-## Related work
-
-I designed an assistant that joins end-to-end encrypted groups as a visible member, with its own key and read-only tools. On mobile, runtime protection that looks for the act of hiding, not for the name of a tool.

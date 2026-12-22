@@ -1,24 +1,25 @@
 # tp9imka.dev
 
-Personal site of Ivan Antsimonau (`tp9imka`): agent crews that ship on their own,
-and the gates that tell them no. The hero lets you play an agent that cuts corners
-and try to get a change merged. Every attempt ends in a real refusal.
+Personal site of Ivan Antsimonau (`tp9imka`). One line runs down the page and
+connects what I build: checks for AI agents, a small speech model, tools. At the
+top small robots fix my name. They can test it, but only a person can approve it.
 
 Also the domain of the [pub.dev verified publisher](https://pub.dev/publishers/tp9imka.dev/packages).
 
 ## Stack
 
 Astro (static output) + TypeScript. Animations are small modules bundled as
-external files, so the CSP keeps `script-src 'self'`. Fonts are self-hosted via
-@fontsource. No analytics, no third-party scripts.
+external files, so the CSP keeps `script-src 'self'`. The font (Overpass, OFL) is
+self-hosted. No analytics, no third-party scripts, no scroll effects.
 
 ```
 src/
-  components/   page sections (Hero, WallOfNo, ProductSim, ...)
-  content/      systems/*.md (content collection)
-  data/         evidence.ts and gates.ts - every claim, keyed by a private source id
-  scripts/      hero engine (pure) + DOM layers, product sim, injection demo
-  styles/       tokens.css (dark default, light variant) and global.css
+  components/home/  page sections
+  content/          systems/*.md (content collection)
+  data/             speech.ts (saved model answers), race.json (one recorded planner run)
+  lib/              letter grids and drawings, made at build time
+  scripts/          name/crew.ts (pure simulation), name/stage.ts (DOM), speech, scenes
+  styles/           tokens.css, global.css, home.css, inner.css
 public/         _headers (CSP and security headers), cv.pdf, theme-boot.js
 scripts/        leak-check.mjs, build-cv.sh
 test/           Vitest unit tests for the pure cores, data and config
@@ -48,6 +49,6 @@ response. A push to `main` goes live.
 
 ## Evidence rule
 
-Every number on the site maps to a row in a private inventory through its `src`
-id. Each item has a `published` flag; set it to `false` to pull a claim. Values
-inside a component marked SIMULATION are illustrative.
+Every number on the page has a source I can show. The speech answers and the
+planner run are saved output, kept in `src/data`. The robots and the inbox picture
+are demos and say so.

@@ -4,7 +4,7 @@
 
 /* 1rem = 10 drawing units. The phone sheet is 390 units wide, the desktop sheet 1440. */
 :root {
-  --xl: 5.8rem; --l: 2.8rem; --m: 2rem; --s: 1.7rem; --xs: max(13px, 1.5rem);
+  --xl: 5.8rem; --l: 2.8rem; --m: 2rem; --s: 1.7rem; --xs: clamp(1.5rem, 13px, 1.6rem);
   --w: 13; --bl: calc(19.5rem - 50vw); --k: var(--on-colour);
   font-size: calc(min(100vw, 500px) / 39);
 }
@@ -20,6 +20,7 @@ b { font-weight: 800; }
 [hidden] { display: none !important; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 :focus-visible { outline: .3rem solid currentColor; outline-offset: .3rem; }
+.btn:not(.alt):focus-visible { outline-color: var(--ink); }
 .skip { position: absolute; z-index: 20; left: 2rem; top: -10rem; padding: 1rem 1.6rem; background: var(--ink); color: var(--bg); font-weight: 800; }
 .skip:focus { top: .6rem; }
 .nw { white-space: nowrap; }
@@ -31,7 +32,8 @@ h2 { font-size: var(--l); font-weight: 850; line-height: 1.1; letter-spacing: -.
 .btn { display: inline-flex; align-items: center; justify-content: center; font-size: var(--m); font-weight: 800; line-height: 1; padding: .4rem 2rem 0; min-height: 4.8rem; text-decoration: none; background: var(--ink); color: var(--bg); }
 .btn.alt { background: none; color: inherit; box-shadow: inset 0 -.3rem currentColor; padding-inline: .2rem; }
 .js-only { display: none; }
-html.js .js-only { display: revert; }
+html.ready .js-only { display: revert; }
+html:not(.ready) .top .js-only { display: none; }
 
 /* header */
 .top { position: absolute; z-index: 5; inset: 0 0 auto; height: 5.2rem; padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; }
@@ -45,11 +47,17 @@ html.js .js-only { display: revert; }
   .btn:hover { text-decoration: underline; text-decoration-thickness: .12em; text-underline-offset: .2em; }
   a:hover { text-decoration-thickness: .2em; }
 }
+/* a phone on its side: the whole demo with its buttons fits */
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 999px) { :root { font-size: calc(100vh / 43); font-size: calc(100svh / 43); } }
 @media (min-width: 1000px) {
   :root { --xl: 8.4rem; --l: 4rem; --m: 2.4rem; --s: max(14px, 2rem); --xs: max(13px, 1.7rem); --w: 24; --bl: calc(72rem - 50vw); font-size: calc(min(100vw, 1680px) / 144); }
   .page { width: 144rem; }
   .btn { min-height: 5.6rem; padding-inline: 2.8rem; }
   .top { height: 7.2rem; padding: 0 6.4rem; font-size: var(--xs); }
   .top nav { gap: 2.8rem; }
+}
+@media (forced-colors: active) {
+  :root { --k: CanvasText; --ink: CanvasText; }
+  .btn, main button { border: 2px solid; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

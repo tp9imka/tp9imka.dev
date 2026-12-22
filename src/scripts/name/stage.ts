@@ -5,7 +5,7 @@ import { drop, grab, knock, makeCrew, publish, resting, step, swap, verdict, typ
 const WIDE = '(min-width: 1000px)';
 const cast = (wide: boolean) => wide
   ? { homes: [49.9, 53.9, 57.9], robotHeight: 3 }
-  : { homes: [-7, -12, -17, -22], robotHeight: 3.6 };
+  : { homes: [-7, -12, -17, -22], robotHeight: 4.6 };
 
 export function initName(): void {
   const band = document.getElementById('band');
@@ -56,19 +56,21 @@ export function initName(): void {
       band!.classList.toggle('w1', !flip);
     }
     head!.textContent = v.head;
-    why!.textContent = v.why;
+    why!.textContent = !touched && !still && v.tone === 'wait' ? 'An agent wrote Vain. A check caught it. Now only you can approve it.' : v.why;
     for (const el of stamps) {
       const name = el.dataset.check as 'tested' | 'read' | 'yes';
       const seenVersion = crew[name];
       const bad = name === 'read' && crew.wrong === crew.version;
       el.className = bad ? 'bad' : !seenVersion ? '' : seenVersion === crew.version ? 'ok' : 'void';
-      el.querySelector('i')!.textContent = bad ? 'refused' : `version ${seenVersion}`;
+      const stale = !bad && !!seenVersion && seenVersion !== crew.version;
+      el.querySelector('i')!.textContent = bad ? 'refused' : seenVersion ? `version ${seenVersion}` : '';
+      el.querySelector('.sr')!.textContent = stale ? ' cancelled' : '';
     }
     const done = v.tone === 'yes';
     root.classList.toggle('merged', done);
     if (done && document.activeElement === pub) brk!.focus({ preventScroll: true });
     pub!.hidden = done;
-    if (touched && v.tone !== 'work') live!.textContent = `${v.head} ${v.why}`;
+    if (touched && (v.tone !== 'work' || v.head === 'In pieces.')) live!.textContent = `${v.head} ${v.why}`;
   }
 
   function tick(now: number) {
@@ -151,8 +153,10 @@ export function initName(): void {
       act(() => swap(crew, id, dir));
     });
   }
-  pub.addEventListener('click', () => act(() => publish(crew)));
-  brk.addEventListener('click', () => hit(['I', 'V', 'A', 'N']));
+  let published = 0;
+  pub.addEventListener('click', () => act(() => { if (publish(crew)) published = performance.now(); }));
+  // the second click of a double click lands here, because the button moves into its place
+  brk.addEventListener('click', () => { if (performance.now() - published > 700) hit(['I', 'V', 'A', 'N']); });
 
   measure();
   new ResizeObserver(() => { measure(); draw(); }).observe(stage);

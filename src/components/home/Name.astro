@@ -17,34 +17,35 @@ const checks = [['tested', 'Tested', 'robot'], ['read', 'Read', 'robot'], ['yes'
       {[0, 1, 2, 3].map(() => <span class="bot" aria-hidden="true"><svg viewBox="0 0 11 9"><use href="#robot" /></svg></span>)}
     </div>
     <Fragment set:html={svg('d', '0 0 1440 540', '<path class="k" d="M-600 472H1320a44 44 0 0 1 44 44V541"/>')} />
-    <Fragment set:html={svg('p', '0 0 390 466', '<path class="k" d="M-300 186.5H349.5a14 14 0 0 1 14 14V467"/>')} />
+    <Fragment set:html={svg('p', '0 0 390 420', '<path class="k" d="M-300 186.5H349.5a14 14 0 0 1 14 14V421"/>')} />
     <div class="says">
       <p class="big" id="head">Published.</p>
       <p class="why" id="why">Every check matches this version.</p>
       <ul class="stamps" aria-label="Checks for this version">
         {checks.map(([key, label, who]) => (
           <li data-check={key} class="ok">
-            <Fragment set:html={svg('who1', who === 'person' ? '0 0 11 11' : '0 0 11 9', use(who, '', 0, 0, 1))} />
-            <b>{label}</b><span class="st"><em>not yet</em><i>version 2</i></span>
+            <b><Fragment set:html={svg('who1', who === 'person' ? '0 0 11 11' : '0 0 11 9', use(who, '', 0, 0, 1))} />{label}</b><span class="st"><em>not yet</em><i>version 2</i><span class="sr"></span></span>
           </li>
         ))}
       </ul>
       <p class="acts js-only"><button type="button" class="btn" id="publish">Publish it</button> <button type="button" class="btn alt" id="break">Break my name</button></p>
     </div>
-    <p class="demo"><b><a href="/systems/qa-fix-loop/">Same rule for code:</a> tested, read, then a person says yes.</b> <span class="nw">Demo, no AI runs here.</span></p>
+    <p class="demo wide-only"><b><a href="/systems/qa-fix-loop/">Same rule for code:</a> tested, read, then a person says yes.</b> <span class="nw">Demo, no AI runs here.</span></p>
     <p class="sr" id="live" role="status" aria-live="polite"></p>
   </div>
   <div class="who">
-    <Fragment set:html={svg('d', '0 0 1440 270', line('M1364-1V271'))} />
-    <Fragment set:html={svg('p', '0 0 390 460', line('M363.5-1V461'))} />
+    <Fragment set:html={svg('d', '0 0 1440 286', line('M1364-1V287'))} />
+    <Fragment set:html={svg('p', '0 0 390 510', line('M363.5-1V511'))} />
     <div class="id">
       <h1 id="name">Ivan Antsimonau</h1>
       <p class="role"><span class="nw">Principal engineer,</span> <span class="nw">agentic engineering</span></p>
     </div>
     <div class="do">
+      <p class="place">Abu Dhabi. Open to UAE and EU-remote.</p>
       <p class="cta"><a class="btn" href="/cv.pdf">CV (PDF)</a> <a class="btn alt" href="mailto:tp9imka@gmail.com">Email me</a></p>
-      <p class="what">I run <a href="/systems/delivery-crew/">crews of AI agents</a> that write, review and test code. I&nbsp;build the checks that decide what gets merged. I&nbsp;also train small models.</p>
-      <p class="facts">12+ years. Led teams of up to 10. Abu Dhabi, <span class="nw">GMT+4.</span> Open to UAE and EU-remote. Rust, Go, TypeScript, Kotlin, Flutter.</p>
+      <p class="what">I run <a href="/systems/delivery-crew/">crews of AI agents</a> that write, review and test code. I&nbsp;build the checks that decide what gets merged. I&nbsp;also train my own small speech model.</p>
+      <p class="facts">12+ years. Led teams of up to 10. Rust, Go, TypeScript, Kotlin, Flutter.</p>
+      <p class="facts small-only"><b>The robots are a demo, no AI runs here.</b> <a href="/systems/qa-fix-loop/">My code follows the same rule:</a> tested, read, then a person says yes.</p>
     </div>
   </div>
 </section>

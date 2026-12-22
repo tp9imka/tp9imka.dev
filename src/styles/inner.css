@@ -20,6 +20,7 @@
 .lost::before { content: ""; position: absolute; z-index: -1; inset: 0 var(--bl); background: var(--red); }
 .lost { isolation: isolate; }
 .lost .btn { margin-top: 3rem; background: var(--k); color: #fff; }
+.lost .btn:focus-visible { outline-color: var(--k); }
 
 @media (min-width: 1000px) {
   .inner { padding: 13rem 13rem 9rem; display: grid; grid-template-columns: 50rem 58rem; column-gap: 10rem; align-items: start; }

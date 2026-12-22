@@ -15,7 +15,7 @@ html.merged :is(.l:not(.fr), .t) { stroke: var(--good-line); }
 
 /* 1. the name */
 .hero { position: relative; }
-.band { --c: .7rem; --halo: .55; --p: var(--green); --q: var(--green); --pa: var(--k); --pb: #101416a6; position: relative; height: 46.6rem; color: var(--k); }
+.band { --c: .7rem; --halo: .55; --b: .36rem; --p: var(--green); --q: var(--green); --pa: var(--k); --pb: #101416a6; position: relative; height: 42rem; color: var(--k); }
 .band[data-tone="no"] { --p: var(--red); }
 .band[data-tone="wait"] { --p: var(--yellow); }
 .band[data-tone="work"] { --p: var(--work); }
@@ -36,53 +36,67 @@ html.merged :is(.l:not(.fr), .t) { stroke: var(--good-line); }
 .held svg path, .bot path { stroke: var(--p); stroke-width: var(--halo); paint-order: stroke; }
 .bot svg { overflow: visible; }
 .letter:focus-visible { outline-offset: .2rem; }
-.bot { position: absolute; left: 0; bottom: 0; width: calc(11 * var(--b)); height: calc(9 * var(--b)); --b: .28rem; visibility: hidden; }
+.bot { position: absolute; left: 0; bottom: 0; width: calc(11 * var(--b)); height: calc(9 * var(--b)); visibility: hidden; }
 .live .bot.in { visibility: visible; }
 .says { position: absolute; z-index: 1; left: 2rem; top: 20.6rem; width: 33rem; }
 .says .big { font-size: 4.6rem; }
 .why { font-size: var(--s); font-weight: 750; line-height: 1.25; min-height: 2.5em; margin-top: .4rem; }
-.stamps { display: flex; margin-top: .8rem; }
-.stamps li { flex: 1; font-size: var(--xs); line-height: 1.25; }
-.stamps svg { display: none; }
-.stamps b { display: block; white-space: nowrap; }
+.stamps { display: flex; justify-content: space-between; margin-top: .8rem; }
+.stamps li { font-size: var(--xs); line-height: 1.25; }
+main .stamps svg { display: block; position: static; width: 1.8rem; flex: none; margin-top: -.3rem; }
+.stamps b { display: flex; align-items: center; gap: .5rem; white-space: nowrap; }
 .st { display: block; position: relative; height: 2.2rem; line-height: 2.2rem; margin-top: .2rem; white-space: nowrap; }
 .st i { position: absolute; left: 0; top: 0; background: var(--k); color: #fff; padding: .2rem .7rem 0; opacity: 0; transform: scale(1.4); transition: transform .2s, opacity .1s; }
+.st i:empty { display: none; }
 .ok .st i { opacity: 1; transform: none; }
 .ok .st em, .void .st em, .bad .st em { visibility: hidden; }
 .bad .st i { opacity: 1; transform: none; background: none; color: var(--k); box-shadow: inset 0 0 0 .2rem var(--k); }
 .void .st i { opacity: 1; background: none; color: var(--k); box-shadow: inset 0 0 0 .2rem var(--k); text-decoration: line-through; text-decoration-thickness: .2rem; transform: translate(.5rem, .3rem) rotate(6deg); }
 .acts { margin-top: 1.2rem; gap: 2rem; }
-html.js .acts { display: flex; }
+html.ready .acts { display: flex; }
 .acts .btn { background: var(--k); color: #fff; }
 .acts .btn.alt { background: none; color: var(--k); }
 .demo { position: absolute; z-index: 1; left: 2rem; top: 41.8rem; width: 33rem; font-size: var(--xs); line-height: 1.3; font-weight: 600; }
 /* the script turns the word around first; if it never arrives, the finished name comes back */
-html.js .band:not(.live) { --p: var(--work); animation: fix-band 0s 2.5s forwards; }
-html.js .band:not(.live) .letter { --x: var(--vain); animation: fix-letter 0s 2.5s forwards; }
-html.js .band:not(.live) .says { opacity: 0; animation: fix-says 0s 2.5s forwards; }
+@media (prefers-reduced-motion: no-preference) {
+  html.js .band:not(.live) { --p: var(--work); animation: fix-band 0s 2.5s forwards; }
+  html.js .band:not(.live) .letter { --x: var(--vain); animation: fix-letter 0s 2.5s forwards; }
+  html.js .band:not(.live) .says { opacity: 0; animation: fix-says 0s 2.5s forwards; }
+}
 @keyframes fix-band { to { --p: var(--green); } }
 @keyframes fix-letter { to { --x: var(--home); } }
 @keyframes fix-says { to { opacity: 1; } }
 
-.who { position: relative; height: 46rem; }
+.wide-only { display: none; }
+.place { font-weight: 800; }
+.who { position: relative; height: 51rem; }
 .who > div { position: absolute; left: 2rem; width: 32.6rem; }
-.id { top: 3rem; }
+.id { top: 2.4rem; }
 h1 { word-spacing: 100vw; }
-.role { font-size: var(--m); font-weight: 800; line-height: 1.2; margin-top: 1rem; }
-.do { top: 21.6rem; }
+.role { font-size: 1.65rem; font-weight: 800; line-height: 1.2; margin-top: .8rem; white-space: nowrap; }
+.do { top: 17.6rem; display: flex; flex-direction: column; }
+.cta { order: -1; margin-bottom: 1.2rem; }
 .cta { display: flex; gap: 2rem; }
-.what { margin-top: 1.4rem; }
+.what { margin-top: .6rem; }
 .facts { margin-top: 1rem; font-size: var(--xs); color: var(--soft); line-height: 1.45; }
 
+.band .btn:focus-visible, .panel .btn:focus-visible, .end .btn:focus-visible { outline-color: var(--k); }
+.cmd button:focus-visible { outline-color: var(--ink); }
+
+/* small links get a thumb-sized area */
+:is(.what, .facts, .demo, .dec, .inbox h2) a { position: relative; }
+:is(.what, .facts, .demo, .dec, .inbox h2) a::after { content: ""; position: absolute; inset: -1.2rem 0; }
+
 /* 2. speech */
-.speech { height: 89rem; }
+.speech { height: 96rem; }
 .speech h2 { left: 2rem; top: 1rem; width: 31rem; }
 .hear { left: 2rem; top: 22.4rem; }
-.sum { left: 5rem; top: 28.6rem; width: 32rem; }
+.sum { left: 5rem; top: 28.6rem; width: 32rem; line-height: 1.35; }
+.sum .sm { display: block; margin-top: .4rem; }
 .v2 { clip-path: inset(0 100% 0 0) stroke-box; }
 .playing .v { stroke: var(--lo); }
 .playing .v2 { clip-path: inset(0) stroke-box; transition: clip-path var(--long, 9s) linear; }
-.panel { --p: var(--green); left: 0; width: 39rem; top: 37.6rem; height: 51.4rem; padding: 2rem 2rem 0; color: var(--k); }
+.panel { --p: var(--green); left: 0; width: 39rem; top: 43rem; height: 53rem; padding: 2rem 2rem 0; color: var(--k); }
 .panel[data-tone="no"] { --p: var(--red); }
 .panel::before { content: ""; position: absolute; z-index: -1; inset: 0 var(--bl); background: var(--p); }
 .panel { isolation: isolate; }
@@ -104,14 +118,15 @@ h1 { word-spacing: 100vw; }
 .saved { margin-top: 1rem; font-size: var(--xs); line-height: 1.35; font-weight: 550; }
 
 /* one wrong word */
-.odd { height: 47rem; }
+.odd { height: 49rem; }
 .odd h2 { left: 2rem; top: 3rem; width: 32rem; }
-.lines { left: 2rem; top: 13.2rem; width: 32.6rem; }
+.both { left: 2rem; top: 10rem; width: 32rem; }
+.lines { left: 2rem; top: 15.6rem; width: 32.6rem; }
 .lines button { display: block; width: 100%; text-align: right; padding: 1rem 1.2rem .8rem; margin-bottom: .8rem; min-height: 44px; background: var(--trk); font-family: system-ui, sans-serif; font-size: var(--s); line-height: 1.6; }
-html.js .odd:not(.told) u { text-decoration: none; font-weight: inherit; }
+html.ready .odd:not(.told) u { text-decoration: none; font-weight: inherit; }
 .told [data-ok="false"] { background: var(--red); color: var(--k); }
-.tell { left: 2rem; top: 29.6rem; width: 32.4rem; }
-.punch { left: 2rem; top: 36.4rem; width: 32.4rem; font-size: var(--m); font-weight: 800; line-height: 1.25; }
+.tell { left: 2rem; top: 32rem; width: 32.4rem; }
+.punch { left: 2rem; top: 38.8rem; width: 32.4rem; font-size: var(--m); font-weight: 800; line-height: 1.25; }
 
 /* 3. sixty tries */
 .tries { height: 45rem; }
@@ -131,20 +146,19 @@ html.js .odd:not(.told) u { text-decoration: none; font-weight: inherit; }
 .fr { fill: none; }
 .blokks picture { left: 3.3rem; top: 10.6rem; width: 17rem; height: 30.2rem; }
 .blokks img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.brief { left: 9.6rem; top: 2.6rem; height: 4.4rem; width: 25.4rem; display: flex; align-items: center; justify-content: center; padding-top: .3rem; background: var(--ink); color: var(--bg); font-weight: 800; }
 .blokks h2 { left: 23.4rem; top: 10rem; width: 14.6rem; }
 .blokks h2 span { display: block; }
-.blokks .sm { left: 23.4rem; top: 30rem; width: 13rem; }
-.blokks .go { left: 23.4rem; top: 36.4rem; }
+.blokks .sm { left: 23.4rem; top: 23.4rem; width: 13.6rem; }
+.blokks .go { left: 23.4rem; top: 37rem; }
 
 /* 5. decisions */
-.dec { height: 41rem; }
+.dec { height: 44rem; }
 .dec path.mine { fill: var(--mine); }
 .dec path.agent { fill: var(--ink); }
 .dec h2 { left: 2rem; top: 19rem; width: 31rem; }
 .split { left: 2rem; top: 29.6rem; width: 32rem; }
 .split b { display: block; }
-.dec .sm { left: 2rem; top: 35.4rem; width: 31rem; }
+.dec .sm { left: 2rem; top: 37.4rem; width: 31rem; }
 
 /* 6. inbox */
 .inbox { height: 41.2rem; }
@@ -175,8 +189,7 @@ html.js .odd:not(.told) u { text-decoration: none; font-weight: inherit; }
 /* 8. planner room */
 .arena { height: 55.2rem; }
 .arena h2 { left: 2rem; top: .6rem; width: 32rem; }
-.arena .go { left: 4.8rem; top: 48.4rem; }
-.arena .sm { left: 4.8rem; top: 52.4rem; }
+.arena .sm { left: 4.8rem; top: 49.4rem; }
 .walls { fill: none; stroke: var(--ink); stroke-width: 6.5; }
 .desk { fill: var(--trk); }
 .runs, .res { fill: none; stroke-width: 4; stroke-linejoin: round; }
@@ -199,6 +212,8 @@ html.js .odd:not(.told) u { text-decoration: none; font-weight: inherit; }
 .end li:first-child { flex-basis: 100%; }
 .end li a { display: inline-flex; align-items: center; min-height: 4.8rem; }
 
+@media (forced-colors: active) { .strip li { border: 1px solid; } .strip li.on { background: CanvasText; forced-color-adjust: none; } }
+
 /* pictures: first frame while .armed, runs in .play, then both classes go and the page rests */
 .armed * { animation-play-state: paused !important; }
 @keyframes rt { from { clip-path: inset(0 100% 0 0) stroke-box; } to { clip-path: inset(0) stroke-box; } }
@@ -212,15 +227,12 @@ html.js .odd:not(.told) u { text-decoration: none; font-weight: inherit; }
 .replay .ln .l:not(.late):not(.fr) { animation: none !important; }
 .q > :nth-child(2) { --i: 1; } .q > :nth-child(3) { --i: 2; } .q > :nth-child(4) { --i: 3; } .q > :nth-child(5) { --i: 4; } .q > :nth-child(6) { --i: 5; } .q > :nth-child(7) { --i: 6; } .q > :nth-child(8) { --i: 7; }
 .q > :nth-child(9) { --i: 8; } .q > :nth-child(10) { --i: 9; } .q > :nth-child(11) { --i: 10; } .q > :nth-child(12) { --i: 11; } .q > :nth-child(13) { --i: 12; } .q > :nth-child(14) { --i: 13; } .q > :nth-child(15) { --i: 14; }
-:is(.armed, .play) .q0 .a { animation: on .12s calc(.3s + var(--i, 0) * .04s) linear both, off .2s calc(1.4s + var(--i, 0) * .05s) linear forwards; }
-:is(.armed, .play) .q1 .g { animation: on .2s calc(1.35s + var(--i, 0) * .05s) linear both, off .2s calc(2.9s + var(--i, 0) * .05s) linear forwards; }
-:is(.armed, .play) .q1 .keep { animation: on .2s calc(1.35s + var(--i, 0) * .05s) linear both; }
-:is(.armed, .play) .q2 .r { animation: on .2s calc(2.9s + var(--i, 0) * .05s) linear both; }
-:is(.armed, .play) .qx { animation: on .2s 1.35s linear both; }
-:is(.armed, .play) .b1 { animation: on .2s 2.1s linear both; }
-:is(.armed, .play) .b2, .tries:is(.armed, .play) .h { animation: on .2s 3.6s linear both; }
-:is(.armed, .play) .brief { animation: slide .5s .3s cubic-bezier(.2, .7, .2, 1) both; }
-@keyframes slide { from { transform: translateX(var(--sx, 2rem)); opacity: 0; } }
+:is(.armed, .play) .q0 .a { animation: on .1s calc(.1s + var(--i, 0) * .03s) linear both, off .2s calc(.8s + var(--i, 0) * .04s) linear forwards; }
+:is(.armed, .play) .q1 .g { animation: on .2s calc(.75s + var(--i, 0) * .04s) linear both, off .2s calc(1.7s + var(--i, 0) * .05s) linear forwards; }
+:is(.armed, .play) .q1 .keep { animation: on .2s calc(.75s + var(--i, 0) * .04s) linear both; }
+:is(.armed, .play) .q2 .r { animation: on .2s calc(1.7s + var(--i, 0) * .05s) linear both; }
+:is(.armed, .play) .qx { animation: on .2s .75s linear both; }
+:is(.armed, .play) .b2 { animation: on .2s 2.4s linear both; }
 :is(.armed, .play) .fr { animation: dn .5s .7s linear both; }
 :is(.armed, .play) picture { animation: shade 1.1s 1.1s cubic-bezier(.5, 0, .2, 1) both; }
 @keyframes shade { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
@@ -252,37 +264,40 @@ html.js .odd:not(.told) u { text-decoration: none; font-weight: inherit; }
   .row { display: flex; }
   .v, .v2 { stroke-width: 4.4; }
 
-  .band { --c: 2.1rem; height: 54rem; }
+  .band { --c: 2.1rem; --b: .7rem; height: 54rem; }
+  .wide-only { display: block; }
+  .small-only { display: none; }
   .stage { left: 6.4rem; top: calc(46rem - 16 * var(--c)); }
-  .bot { --b: .7rem; }
   .says { left: 107.4rem; top: 9.4rem; width: 31rem; }
   .says .big { font-size: 5.8rem; }
   .why { font-size: 2.1rem; margin-top: .6rem; }
   .stamps { display: block; margin-top: 1rem; }
   .stamps li { display: flex; align-items: center; gap: 1rem; height: 3.4rem; }
-  .stamps svg { display: block; position: static; width: 2.4rem; flex: none; }
-  .stamps b { min-width: 14rem; }
+  main .stamps svg { width: 2.4rem; }
+  .stamps b { min-width: 17.4rem; gap: 1rem; }
   .st { flex: 1; margin: 0; height: 2.6rem; line-height: 2.6rem; }
   .acts { margin-top: 1.2rem; gap: 2.2rem; }
   .acts .btn { font-size: 2rem; padding-inline: 2rem; min-height: 5.2rem; }
   .acts .btn.alt { padding-inline: .2rem; }
   .demo { left: 6.4rem; top: 49.6rem; width: 110rem; }
 
-  .who { height: 27rem; }
+  .who { height: 28.6rem; }
   .who > div { width: auto; }
   .who .id { left: 6.4rem; top: 5rem; }
   h1 { word-spacing: 0; white-space: nowrap; }
-  .role { margin-top: 1.2rem; }
+  .role { font-size: var(--m); margin-top: 1rem; }
   .who .do { left: 77rem; top: 4.6rem; width: 55rem; }
-  .cta { position: absolute; left: -70.6rem; top: 14.8rem; }
+  .who .do { display: block; }
+  .place { position: absolute; left: -70.6rem; top: 12.6rem; white-space: nowrap; }
+  .cta { position: absolute; left: -70.6rem; top: 16.6rem; margin: 0; }
   .what { margin-top: 0; }
   .facts { margin-top: 1.2rem; }
 
-  .speech { height: 56rem; }
+  .speech { height: 59.6rem; }
   .speech h2 { left: 13rem; top: 9rem; width: 44rem; }
   .hear { left: 13rem; top: 24rem; }
-  .sum { left: 13rem; top: 47.4rem; width: 45rem; }
-  .panel { left: 61.2rem; width: 82.8rem; top: 8.8rem; height: 47.2rem; padding: 3rem 6.4rem 0 4rem; }
+  .sum { left: 13rem; top: 47rem; width: 45rem; }
+  .panel { left: 61.2rem; width: 82.8rem; top: 8.8rem; height: 50.8rem; padding: 3rem 6.4rem 0 4rem; }
   .panel::before { left: 0; }
   .word { font-size: min(14rem, calc(132rem / var(--len))); line-height: 14rem; height: 14rem; }
   .answers { margin-top: 0; }
@@ -292,12 +307,13 @@ html.js .odd:not(.told) u { text-decoration: none; font-weight: inherit; }
   .more { margin-top: 1.6rem; float: left; }
   .saved { margin: 1.6rem 0 0 26rem; }
 
-  .odd { height: 31rem; }
+  .odd { height: 34rem; }
   .odd h2 { left: 13rem; top: 5rem; width: 110rem; }
-  .lines { left: 13rem; top: 11rem; width: 66rem; }
+  .both { left: 13rem; top: 10rem; width: 66rem; }
+  .lines { left: 13rem; top: 14rem; width: 66rem; }
   .lines button { padding: 1.2rem 2rem 1rem; }
-  .tell { left: 13rem; top: 25.4rem; width: 66rem; }
-  .punch { left: 86rem; top: 11rem; width: 44rem; font-size: 3rem; }
+  .tell { left: 13rem; top: 28rem; width: 66rem; }
+  .punch { left: 86rem; top: 14rem; width: 44rem; font-size: 4rem; font-weight: 850; line-height: 1.1; }
 
   .tries { width: 83rem; height: 46rem; }
   .tries h2 { left: 15rem; top: 9.6rem; width: auto; white-space: nowrap; }
@@ -307,18 +323,17 @@ html.js .odd:not(.told) u { text-decoration: none; font-weight: inherit; }
 
   .blokks { width: 61rem; height: 46rem; }
   .blokks picture { left: 32.4rem; top: 10rem; width: 19.8rem; height: 35.2rem; }
-  .brief { left: .9rem; top: 21.8rem; height: 5.2rem; width: 26.6rem; padding-top: .4rem; font-size: var(--xs); --sx: -9rem; }
   .blokks h2 { left: .9rem; top: 7.6rem; width: 28rem; }
-  .blokks .sm { left: .9rem; top: 28.6rem; width: 30rem; }
-  .blokks .go { left: .9rem; top: 31.4rem; }
+  .blokks .sm { left: .9rem; top: 27.4rem; width: 27rem; }
+  .blokks .go { left: .9rem; top: 36rem; }
 
   .dec { height: 37.2rem; }
-  .dec h2 { left: 86rem; top: 5.2rem; width: 45rem; }
-  .split { left: 86rem; top: 19.6rem; width: 45rem; }
-  .dec .sm { left: 86rem; top: 26.6rem; width: 45rem; }
+  .dec h2 { left: 86rem; top: 3.6rem; width: 45rem; }
+  .split { left: 86rem; top: 17.8rem; width: 45rem; }
+  .dec .sm { left: 86rem; top: 27rem; width: 45rem; }
 
   .inbox { width: 70rem; height: 44rem; }
-  .inbox h2 { left: 13rem; top: .6rem; width: 56rem; }
+  .inbox h2 { left: 13rem; top: .6rem; width: 60rem; }
   .demo2 { left: 13rem; top: 39.4rem; }
   .att li { left: 13rem; }
   .a1 { top: 15.9rem; } .a2 { top: 21.7rem; } .a3 { top: 27.5rem; } .a4 { top: 33.3rem; }
@@ -336,8 +351,7 @@ html.js .odd:not(.told) u { text-decoration: none; font-weight: inherit; }
 
   .arena { height: 40.8rem; }
   .arena h2 { left: 13rem; top: 16.8rem; width: 60rem; }
-  .arena .go { left: 13rem; top: 32rem; }
-  .arena .sm { left: 40rem; top: 33.2rem; }
+  .arena .sm { left: 13rem; top: 32.6rem; }
 
   .end { height: 27rem; }
   .end h2 { left: 15rem; top: 3.4rem; }

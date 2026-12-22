@@ -40,29 +40,50 @@ function initVersions(): void {
   seen.observe(panel);
 }
 
+// The whole clip is loaded and decoded first: Safari's <audio> needs partial downloads, and the host doesn't offer them.
 function initHear(): void {
   const btn = document.getElementById('hear') as HTMLButtonElement | null;
   const box = document.getElementById('speech');
-  if (!btn || !box) return;
+  if (!btn || !box || !('AudioContext' in window)) return;
   const label = btn.textContent;
-  let audio: HTMLAudioElement | null = null;
-  const stop = () => { box.classList.remove('playing'); btn.textContent = label; };
-  btn.addEventListener('click', () => {
-    if (!audio) {
-      audio = new Audio(btn.dataset.src);
-      audio.addEventListener('playing', () => {
-        box.style.setProperty('--long', `${audio!.duration || 9}s`);
-        box.classList.add('playing');
-      });
-      audio.addEventListener('ended', stop);
-      audio.addEventListener('error', () => { stop(); btn.textContent = 'The recording did not load'; });
+  let ctx: AudioContext | null = null;
+  let clip: Promise<AudioBuffer> | null = null;
+  let node: AudioBufferSourceNode | null = null;
+  let on = false;
+  let turn = 0;
+  const stop = (text = label) => {
+    on = false;
+    turn++;
+    node?.stop();
+    node = null;
+    box.classList.remove('playing');
+    btn.textContent = text;
+  };
+  btn.addEventListener('click', async () => {
+    if (on) { stop(); return; }
+    on = true;
+    const mine = ++turn;
+    btn.style.minWidth = `${btn.offsetWidth}px`; // the button stays under the thumb
+    btn.textContent = 'Stop';
+    try {
+      const session = (navigator as { audioSession?: { type: string } }).audioSession;
+      if (session) session.type = 'playback'; // iPhone: play even when the silent switch is on
+      const audio = (ctx ??= new AudioContext());
+      void audio.resume();
+      clip ??= fetch(btn.dataset.src!).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.arrayBuffer(); }).then((data) => audio.decodeAudioData(data));
+      const buffer = await clip;
+      if (mine !== turn) return;
+      node = audio.createBufferSource();
+      node.buffer = buffer;
+      node.connect(audio.destination);
+      node.onended = () => { if (mine === turn) stop(); };
+      box.style.setProperty('--long', `${buffer.duration}s`);
+      box.classList.add('playing');
+      node.start();
+    } catch {
+      clip = null;
+      if (mine === turn) stop('The recording did not load');
     }
-    if (audio.paused) {
-      btn.style.minWidth = `${btn.offsetWidth}px`; // the button stays under the thumb
-      btn.textContent = 'Stop';
-      audio.currentTime = 0;
-      audio.play().catch(stop);
-    } else { audio.pause(); stop(); }
   });
 }
 
